@@ -58,7 +58,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;op
 .cellform button{flex:none;border:0;margin:6px;padding:0 22px;border-radius:2px;background:var(--lime);color:#0E1117;font-weight:700;font-size:15px;cursor:pointer;transition:transform .15s}
 .cellform button:active{transform:scale(.97)}
 .cellform button[disabled]{opacity:.6}
-.formnote{margin:12px 0 0;font-size:13px;color:var(--dim)}
+.formnote{margin:12px auto 0;font-size:13px;color:var(--dim);text-wrap:balance;line-height:1.6}
 .formnote.err{color:var(--red)}
 .sent{display:none;max-width:560px;border:1px solid var(--line);background:var(--cell);border-radius:4px;padding:22px 20px}
 .sent h2{margin:0 0 6px;font-size:22px;font-weight:700;letter-spacing:-.01em}
@@ -270,15 +270,15 @@ body.in #night{display:none}
     <p class="eyebrow">The free €1,000 tracker</p>
     <h1 class="title">Save your first <em>€1,000.</em><br>Then invest it.</h1>
     <p class="lead">A simple tracker for people just starting out.</p>
-    <ol class="steps"><li><b>1</b>Add what you save each month.</li><li><b>2</b>Watch your tracker fill up to €1,000.</li><li><b>3</b>Then invest it, with the steps we show you.</li></ol>
+    <ol class="steps"><li><b>1</b>Type your email. That's your account.</li><li><b>2</b>Each month, add what you saved.</li><li><b>3</b>When you reach €1,000, we show you how to invest it.</li></ol>
     <form class="cellform" id="signin" novalidate>
       <div class="ref" aria-hidden="true">A1</div>
       <p class="hp"><label>Company <input name="company" tabindex="-1" autocomplete="off"></label></p>
       <input type="email" id="email" name="email" placeholder="you@email.com" autocomplete="email" inputmode="email" aria-label="Your email" required>
       <button type="submit" id="go">Start my tracker</button>
     </form>
-    <p class="formnote" id="signin-note">Free. No password. Your email is your login.</p>
-    <div class="sent" id="sent"><h2>Check your inbox.</h2><p>We sent an email to <b id="sent-to"></b>. Tap the link in it, or type the 6-digit code here.</p><form class="cellform" id="codeform" novalidate><input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456" aria-label="6-digit code" required><button type="submit" id="code-go">Sign in</button></form><p class="formnote" id="code-note"></p><button type="button" id="sent-back">Use a different email</button></div>
+    <p class="formnote" id="signin-note">Your email is your account.<br>Enter anytime with a magic link we email you. No password.</p>
+    <div class="sent" id="sent"><h2>Check your email.</h2><p>We sent a magic link to <b id="sent-to"></b>. Tap the magic link inside and you're in.</p><form class="cellform" id="codeform" novalidate><input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456" aria-label="6-digit code" required><button type="submit" id="code-go">Sign in</button></form><p class="formnote" id="code-note"></p><button type="button" id="sent-back">Use a different email</button></div>
   </div>
   <div class="foot"><span>© 2026 Snowball Society</span><span><a href="../privacy/">Privacy</a> · Not financial advice</span></div>
 </section>
@@ -365,7 +365,7 @@ body.in #night{display:none}
 
   <!-- ACCOUNT -->
   <section class="page" id="p-account" hidden>
-    <div class="ph"><div><div class="lbl">Sheet 5</div><h1>Your account</h1><p>Your email is your account. Sign in with it anytime and your numbers are here.</p></div></div>
+    <div class="ph"><div><div class="lbl">Sheet 5</div><h1>Your account</h1><p>Your email is your account. Come back anytime: type your email and we send you a magic link.</p></div></div>
     <div class="sheet">
       <table class="grid"><thead><tr><th></th><th>A · Setting</th><th>B · Value</th><th style="width:220px"></th></tr></thead><tbody>
         <tr><td class="n">1</td><td class="name"><div class="c">Email<small>Your login. No password.</small></div></td><td><div class="c" id="a-email" style="font-weight:700"></div></td><td><div class="c" style="text-align:right"><button class="btn ghost" id="a-out">Sign out</button></div></td></tr>
@@ -431,7 +431,7 @@ body.in #night{display:none}
     $("a-where-sub").textContent=sb?"Sign in on any device with this email to see it.":"Sign in here with the same email to pick up where you left off.";
     boot();
   }
-  if(CFG){$("signin-note").textContent="Free. No password. Your email is your login."}
+  
   $("signin").addEventListener("submit",function(ev){
     ev.preventDefault();
     var f=ev.target, em=$("email").value.trim().toLowerCase(), note=$("signin-note");
