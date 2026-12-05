@@ -235,10 +235,6 @@ body.in #night{display:none}
 .eyebrow{margin:0 0 4px;font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--lime)}
 
 .lead{margin:-10px auto 22px;max-width:34ch;font-size:clamp(16px,1.5vw,19px);color:var(--muted);text-wrap:balance}
-.steps{list-style:none;display:flex;justify-content:center;gap:28px;margin:0 auto 28px;padding:0;font-size:14.5px;color:var(--text)}
-.steps li{display:flex;align-items:baseline;gap:8px;text-align:left;white-space:nowrap}
-.steps b{color:var(--lime);font-weight:700;font-size:13px;font-feature-settings:"tnum" 1}
-@media (max-width:860px){.steps{flex-direction:column;align-items:flex-start;gap:10px;width:fit-content}.steps li{white-space:normal}}
 </style>
 </head>
 <body>
@@ -270,7 +266,6 @@ body.in #night{display:none}
     <p class="eyebrow">The free €1,000 tracker</p>
     <h1 class="title">Save your first <em>€1,000.</em><br>Then invest it.</h1>
     <p class="lead">A simple tracker for people just starting out.</p>
-    <ol class="steps"><li><b>1</b>Type your email. That's your account.</li><li><b>2</b>Each month, add what you saved.</li><li><b>3</b>When you reach €1,000, we show you how to invest it.</li></ol>
     <form class="cellform" id="signin" novalidate>
       <div class="ref" aria-hidden="true">A1</div>
       <p class="hp"><label>Company <input name="company" tabindex="-1" autocomplete="off"></label></p>
