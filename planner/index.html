@@ -267,7 +267,7 @@ body.in #night{display:none}
       <button type="submit" id="go">Continue</button>
     </form>
     <p class="formnote" id="signin-note">Your email is your account. Free, no password.</p>
-    <div class="sent" id="sent"><h2>Check your inbox.</h2><p>We sent a sign-in link to <b id="sent-to"></b>. Open it on this device and you're in.</p><button type="button" id="sent-back">Use a different email</button></div>
+    <div class="sent" id="sent"><h2>Check your inbox.</h2><p>We sent a 6-digit code to <b id="sent-to"></b>. Type it here.</p><form class="cellform" id="codeform" novalidate><input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456" aria-label="6-digit code" required><button type="submit" id="code-go">Sign in</button></form><p class="formnote" id="code-note"></p><button type="button" id="sent-back">Use a different email</button></div>
   </div>
   <div class="foot"><span>© 2026 Snowball Society</span><span><a href="../privacy/">Privacy</a> · Not financial advice</span></div>
 </section>
@@ -371,10 +371,9 @@ body.in #night{display:none}
 </section>
 <div class="toast" id="toast"></div>
 
-<!-- Real accounts (sync on any device): uncomment once the Supabase project exists. See HOW-TO-SHIP.md.
+<!-- Real accounts: Supabase email-code sign-in -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script>window.SB_CONFIG={url:"https://YOUR-PROJECT.supabase.co",key:"YOUR-ANON-KEY"}</script>
--->
+<script>window.SB_CONFIG={url:"https://trrnuhezuudfhwzvwhbz.supabase.co",key:"sb_publishable_R2qqh4SF0LjHyZp_rmJeiQ_50tiRNyd"}</script>
 <script>
 /* Accounts: set window.SB_CONFIG = {url:"https://xxxx.supabase.co", key:"public-anon-key"} (sb-config.js)
    to turn on real accounts (magic-link email sign-in, numbers synced to any device).
@@ -428,14 +427,24 @@ body.in #night{display:none}
     if(f.company.value)return;
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){note.textContent="That email doesn't look right.";note.classList.add("err");return}
     note.classList.remove("err");var b=$("go");b.disabled=true;b.textContent="…";
-    listEmail(em);
+    if(!sb)listEmail(em);
     if(sb){
-      sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+location.pathname}}).then(function(r){
+      sb.auth.signInWithOtp({email:em,options:{shouldCreateUser:true}}).then(function(r){
         b.disabled=false;b.textContent="Continue";
-        if(r.error){note.textContent="We couldn't send the link. Try again in a minute.";note.classList.add("err");return}
+        if(r.error){note.textContent="We couldn't send the code. Try again in a minute.";note.classList.add("err");return}
         $("sent-to").textContent=em;f.style.display="none";note.style.display="none";$("sent").style.display="block";
       });
     } else { setTimeout(function(){b.disabled=false;b.textContent="Continue";enter(em)},250) }
+  });
+  $("codeform").addEventListener("submit",function(ev){
+    ev.preventDefault();var c=$("code").value.replace(/\D/g,""),cn=$("code-note"),cb=$("code-go");
+    if(c.length!==6){cn.textContent="Enter the 6 digits from the email.";cn.classList.add("err");return}
+    cb.disabled=true;cb.textContent="…";
+    sb.auth.verifyOtp({email:$("sent-to").textContent,token:c,type:"email"}).then(function(r){
+      cb.disabled=false;cb.textContent="Sign in";
+      if(r.error){cn.textContent="That code didn't work. Check it or ask for a new one.";cn.classList.add("err");return}
+      cn.textContent="";if(!user&&r.data&&r.data.user){user=r.data.user;pull()}
+    });
   });
   $("sent-back").addEventListener("click",function(){$("sent").style.display="none";$("signin").style.display="";$("signin-note").style.display=""});
   function signOut(){try{localStorage.removeItem(SESSION)}catch(e){}if(sb)sb.auth.signOut();location.hash="";location.reload()}
