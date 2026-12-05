@@ -239,8 +239,9 @@ body.in #night{display:none}
 #auth .hero{max-width:1000px}
 #auth .title{font-weight:700;font-size:clamp(46px,8.4vw,112px);line-height:.98;letter-spacing:-.045em;margin:0 0 22px}
 #auth input:-webkit-autofill,#auth input:-webkit-autofill:hover,#auth input:-webkit-autofill:focus,#auth input:-webkit-autofill:active{-webkit-text-fill-color:#fff;caret-color:#fff;transition:background-color 100000s ease-in-out 0s}
+#auth .cellform:focus-within{box-shadow:none}
 #auth #go{font-weight:500;transition:transform .2s ease,box-shadow .2s ease,filter .2s ease}
-@media (hover:hover){#auth #go:hover:not([disabled]){transform:translateY(-2px) scale(1.04);box-shadow:0 8px 28px rgba(200,245,138,.38);filter:brightness(1.05)}}
+@media (hover:hover){#auth #go:hover:not([disabled]){transform:translateY(-2px) scale(1.04);filter:brightness(1.05)}}
 #auth #go:active:not([disabled]){transform:scale(.97)}
 @media (prefers-reduced-motion:reduce){#auth #go{transition:none}}
 #auth .lead{color:#fff;font-weight:500;font-size:clamp(16px,1.6vw,19px);max-width:40ch;margin:0 auto 34px}
