@@ -9,9 +9,9 @@
 <link rel="icon" href="../favicon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="First $1,000">
-<meta name="description" content="Save your first $1,000, then put it to work. A free tracker from Snowball Society. Your email is your account.">
-<title>First $1,000 · Snowball Society</title>
+<meta name="apple-mobile-web-app-title" content="First €1,000">
+<meta name="description" content="Save your first €1,000, then put it to work. A free tracker from Snowball Society. Your email is your account.">
+<title>First €1,000 · Snowball Society</title>
 <style>
 @font-face{font-family:"Satoshi";src:url(../fonts/Satoshi-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Satoshi";src:url(../fonts/Satoshi-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
@@ -233,6 +233,12 @@ body:not(.in)::before{opacity:0}
 body.in #night{display:none}
 
 .eyebrow{margin:0 0 4px;font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--lime)}
+
+.lead{margin:-10px auto 22px;max-width:34ch;font-size:clamp(16px,1.5vw,19px);color:var(--muted);text-wrap:balance}
+.steps{list-style:none;display:flex;justify-content:center;gap:28px;margin:0 auto 28px;padding:0;font-size:14.5px;color:var(--text)}
+.steps li{display:flex;align-items:baseline;gap:8px;text-align:left;white-space:nowrap}
+.steps b{color:var(--lime);font-weight:700;font-size:13px;font-feature-settings:"tnum" 1}
+@media (max-width:860px){.steps{flex-direction:column;align-items:flex-start;gap:10px;width:fit-content}.steps li{white-space:normal}}
 </style>
 </head>
 <body>
@@ -261,15 +267,17 @@ body.in #night{display:none}
         <g id="sb-eyes"><ellipse cx="-30" cy="-4" rx="8.5" ry="10.6" fill="#0E1117"/><ellipse cx="18" cy="-4" rx="8.5" ry="10.6" fill="#0E1117"/></g>
       </g>
     </svg>
-    <p class="eyebrow">Free money tracker</p>
-    <h1 class="title">Save your first <em>$1,000.</em><br>Then invest it.</h1>
+    <p class="eyebrow">The free €1,000 tracker</p>
+    <h1 class="title">Save your first <em>€1,000.</em><br>Then invest it.</h1>
+    <p class="lead">A simple tracker for people just starting out.</p>
+    <ol class="steps"><li><b>1</b>Add what you save each month.</li><li><b>2</b>Watch your tracker fill up to €1,000.</li><li><b>3</b>Then invest it, with the steps we show you.</li></ol>
     <form class="cellform" id="signin" novalidate>
       <div class="ref" aria-hidden="true">A1</div>
       <p class="hp"><label>Company <input name="company" tabindex="-1" autocomplete="off"></label></p>
       <input type="email" id="email" name="email" placeholder="you@email.com" autocomplete="email" inputmode="email" aria-label="Your email" required>
       <button type="submit" id="go">Start my tracker</button>
     </form>
-    <p class="formnote" id="signin-note">Free. Your email is your login.</p>
+    <p class="formnote" id="signin-note">Free. No password. Your email is your login.</p>
     <div class="sent" id="sent"><h2>Check your inbox.</h2><p>We sent an email to <b id="sent-to"></b>. Tap the link in it, or type the 6-digit code here.</p><form class="cellform" id="codeform" novalidate><input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456" aria-label="6-digit code" required><button type="submit" id="code-go">Sign in</button></form><p class="formnote" id="code-note"></p><button type="button" id="sent-back">Use a different email</button></div>
   </div>
   <div class="foot"><span>© 2026 Snowball Society</span><span><a href="../privacy/">Privacy</a> · Not financial advice</span></div>
@@ -300,9 +308,9 @@ body.in #night{display:none}
   <div class="wrap">
   <!-- OVERVIEW -->
   <section class="page" id="p-home">
-    <div class="lbl reveal">Saved toward your first $1,000</div>
-    <div class="big reveal" id="h-big" data-cell="B1" data-help="Everything you've saved so far: your starting amount plus every month in your log.">$0<small>/ $1,000</small></div>
-    <div class="cells10 reveal" id="h-cells" data-cell="C1:L1" data-help="Ten cells, $100 each. Every $100 you save fills one."></div>
+    <div class="lbl reveal">Saved toward your first €1,000</div>
+    <div class="big reveal" id="h-big" data-cell="B1" data-help="Everything you've saved so far: your starting amount plus every month in your log.">€0<small>/ €1,000</small></div>
+    <div class="cells10 reveal" id="h-cells" data-cell="C1:L1" data-help="Ten cells, €100 each. Every €100 you save fills one."></div>
     <p class="goalnote reveal" id="h-note"></p>
     <form class="quick big-quick reveal" id="quick" data-cell="Log" data-help="Type what you saved this month and press Add. It goes into your Monthly log.">
       <b id="q-month">Dec</b><input id="q-amt" inputmode="decimal" placeholder="What did you save this month?" aria-label="Amount saved this month"><button type="submit">Add</button>
@@ -336,7 +344,7 @@ body.in #night{display:none}
     </div>
 
     <div class="sheet">
-      <div class="title"><h2>When you reach $1,000, it goes here</h2><span>In this order</span></div>
+      <div class="title"><h2>When you reach €1,000, it goes here</h2><span>In this order</span></div>
       <div style="padding:16px 14px 6px"><div class="split" aria-hidden="true"><div id="s-debt" style="background:var(--red)"></div><div id="s-buf" style="background:var(--text)"></div><div id="s-fund" style="background:var(--lime)"></div></div></div>
       <table class="grid"><thead><tr><th></th><th>A · Where</th><th style="text-align:right;width:200px">B · Amount</th><th class="why">C · Why this order</th></tr></thead><tbody>
         <tr><td class="n">1</td><td class="name"><div class="c">Card debt<small class="m">Paid first. Card interest beats any investment.</small></div></td><td class="num"><div class="c red" id="v-debt"></div></td><td class="why"><div class="c">Paid first. Card interest grows faster than any investment.</div></td></tr>
@@ -348,7 +356,7 @@ body.in #night{display:none}
 
     <div class="sheet" style="padding:22px 20px">
       <div class="lbl" id="g-title">Then, in 30 years</div>
-      <div class="growbig" id="g-end">$0</div>
+      <div class="growbig" id="g-end">€0</div>
       <p class="goalnote" id="g-note"></p>
       <svg class="chart" viewBox="0 0 600 200" preserveAspectRatio="none" aria-hidden="true"><path id="c-area" fill="rgba(200,245,138,.08)"/><path id="c-put" fill="none" stroke="#5C6372" stroke-width="1.5" vector-effect="non-scaling-stroke"/><path id="c-end" fill="none" stroke="#C8F58A" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>
       <p class="formnote">An example with an assumed yearly growth, not a promise. Real years go up and down.</p>
@@ -364,7 +372,7 @@ body.in #night{display:none}
         <tr><td class="n">2</td><td class="name"><div class="c">Where it's saved</div></td><td><div class="c"><span class="status" id="a-where"><i></i><span></span></span><small id="a-where-sub" style="display:block;color:var(--dim);font-size:12.5px;margin-top:2px"></small></div></td><td></td></tr>
         <tr><td class="n">3</td><td class="name"><div class="c">Last saved</div></td><td><div class="c" id="a-last">—</div></td><td></td></tr>
         <tr><td class="n">4</td><td class="name"><div class="c">Your data<small>Everything you typed, in one file.</small></div></td><td><div class="c" style="color:var(--muted)">Download a copy anytime.</div></td><td><div class="c" style="text-align:right"><button class="btn" id="a-dl">Download</button></div></td></tr>
-        <tr><td class="n">5</td><td class="name"><div class="c">Delete<small>Clears your numbers for good.</small></div></td><td><div class="c" style="color:var(--muted)">Starts you over from $0.</div></td><td><div class="c" style="text-align:right"><button class="btn ghost danger" id="a-del">Delete my data</button></div></td></tr>
+        <tr><td class="n">5</td><td class="name"><div class="c">Delete<small>Clears your numbers for good.</small></div></td><td><div class="c" style="color:var(--muted)">Starts you over from €0.</div></td><td><div class="c" style="text-align:right"><button class="btn ghost danger" id="a-del">Delete my data</button></div></td></tr>
       </tbody></table>
     </div>
   </section>
@@ -384,7 +392,7 @@ body.in #night{display:none}
 (function(){
   var CFG=window.SB_CONFIG&&window.SB_CONFIG.url?window.SB_CONFIG:null, sb=null, user=null;
   var $=function(id){return document.getElementById(id)};
-  var money=function(n){var s=Math.round(Math.abs(n)).toLocaleString("en-US");return (n<0?"-$":"$")+s};
+  var money=function(n){var s=Math.round(Math.abs(n)).toLocaleString("en-US");return (n<0?"-€":"€")+s};
   var num=function(v){var n=parseFloat(String(v).replace(/[^0-9.\-]/g,""));return isFinite(n)&&n>=0?n:0};
   function fv(rY,months,pmt,pv){var r=rY/12;if(r===0)return pv+pmt*months;var g=Math.pow(1+r,months);return pv*g+pmt*(g-1)/r}
   function monthLabel(off){var d=new Date();d.setMonth(d.getMonth()+(off||0));return d.toLocaleString("en-US",{month:"short",year:"numeric"})}
@@ -423,7 +431,7 @@ body.in #night{display:none}
     $("a-where-sub").textContent=sb?"Sign in on any device with this email to see it.":"Sign in here with the same email to pick up where you left off.";
     boot();
   }
-  if(CFG){$("signin-note").textContent="Free. Your email is your login."}
+  if(CFG){$("signin-note").textContent="Free. No password. Your email is your login."}
   $("signin").addEventListener("submit",function(ev){
     ev.preventDefault();
     var f=ev.target, em=$("email").value.trim().toLowerCase(), note=$("signin-note");
@@ -478,10 +486,10 @@ body.in #night{display:none}
   function renderHome(){
     var have=total(), left=Math.max(0,1000-have), m=S.monthly||0;
     countTo($("h-big"),have);
-    var cells="";for(var i=0;i<10;i++){var fill=Math.max(0,Math.min(1,(have-i*100)/100));cells+='<div><b style="width:'+(fill*100)+'%"></b><span>$'+((i+1)*100).toLocaleString("en-US")+'</span></div>'}
+    var cells="";for(var i=0;i<10;i++){var fill=Math.max(0,Math.min(1,(have-i*100)/100));cells+='<div><b style="width:'+(fill*100)+'%"></b><span>€'+((i+1)*100).toLocaleString("en-US")+'</span></div>'}
     $("h-cells").innerHTML=cells;
     var note="";
-    if(left<=0)note="<b>You made it.</b> Your first $1,000 is saved. The Plan tab shows where it goes.";
+    if(left<=0)note="<b>You made it.</b> Your first €1,000 is saved. The Plan tab shows where it goes.";
     else if(m>0){var k=Math.ceil(left/m),d=new Date();d.setMonth(d.getMonth()+k);
       note="<b>"+money(left)+" to go.</b> At "+money(m)+" a month, you're there by <b>"+d.toLocaleString("en-US",{month:"long",year:"numeric"})+"</b>.";}
     else note="Set how much you save each month on the Plan tab.";
@@ -500,7 +508,7 @@ body.in #night{display:none}
     if(S.start)rows+='<tr><td class="n">0</td><td><div class="c" style="color:var(--muted)">Saved before starting</div></td><td class="num"><div class="c">'+money(S.start)+'</div></td><td class="num"><div class="c lime">'+money(t)+'</div></td><td></td></tr>';
     S.log.forEach(function(r,i){if(r.add!=="")t+=num(r.add);
       rows+='<tr><td class="n">'+(i+1)+'</td><td class="edit left" data-cell="A'+(i+1)+'" data-help="The month. Type any label you like."><input data-i="'+i+'" data-f="m" value="'+(r.m||"")+'" placeholder="'+monthLabel(i)+'" aria-label="Month '+(i+1)+'"></td>'+
-        '<td class="edit" data-cell="B'+(i+1)+'" data-help="What you saved this month. Only this month, not the total."><input data-i="'+i+'" data-f="add" inputmode="decimal" value="'+(r.add===""?"":Number(r.add).toLocaleString("en-US"))+'" placeholder="$0" aria-label="Saved in month '+(i+1)+'"></td>'+
+        '<td class="edit" data-cell="B'+(i+1)+'" data-help="What you saved this month. Only this month, not the total."><input data-i="'+i+'" data-f="add" inputmode="decimal" value="'+(r.add===""?"":Number(r.add).toLocaleString("en-US"))+'" placeholder="€0" aria-label="Saved in month '+(i+1)+'"></td>'+
         '<td class="num" data-cell="C'+(i+1)+'" data-help="Running total: everything saved up to this month."><div class="c lime">'+(r.add===""?"":money(t))+'</div></td>'+
         '<td><button class="x" data-del="'+i+'" aria-label="Delete row '+(i+1)+'">×</button></td></tr>'});
     $("log-body").innerHTML=rows||'<tr><td class="n">1</td><td colspan="4"><div class="c" style="color:var(--muted)">No months yet. Add your first one.</div></td></tr>';
@@ -511,7 +519,7 @@ body.in #night{display:none}
   $("csv").addEventListener("click",function(){var t="Month,Saved\n"+S.log.map(function(r,i){return [(r.m||monthLabel(i)),r.add].join(",")}).join("\n");
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){toast("Copied")},function(){toast("Copy isn't allowed here")});else toast("Copy isn't allowed here")});
 
-  var STEPS=[["Save your first $1,000",[["Pick a monthly amount you can keep","Small and steady beats big and skipped."],["Set an automatic transfer on payday","Into a separate savings account, before you can spend it."],["Cut one money leak","An unused subscription, food delivery, small impulse buys."]]],["Safety first",[["Pay off card debt","Card interest grows faster than most investments."],["Keep a safety buffer","Your buffer goal in months, kept in savings for surprises."]]],["Open a brokerage account",[["Pick a big, boring broker","A large, well-known one with low fees. Not a hype app."],["Move the money in","Only what's left after debt and buffer."]]],["Buy one index fund",[["Choose S&P 500, total market or global","One fund that holds hundreds of companies at once."],["Check the fee is low","Look for a yearly fee (TER) of 0.2% or less."],["Buy it, then set a monthly buy","Most brokers can buy the fund for you every month."]]],["Don't touch it",[["Move the app off your home screen","Checking every day makes you want to sell."],["Keep buying when it drops","Drops are normal. You're buying at a lower price."]]]];
+  var STEPS=[["Save your first €1,000",[["Pick a monthly amount you can keep","Small and steady beats big and skipped."],["Set an automatic transfer on payday","Into a separate savings account, before you can spend it."],["Cut one money leak","An unused subscription, food delivery, small impulse buys."]]],["Safety first",[["Pay off card debt","Card interest grows faster than most investments."],["Keep a safety buffer","Your buffer goal in months, kept in savings for surprises."]]],["Open a brokerage account",[["Pick a big, boring broker","A large, well-known one with low fees. Not a hype app."],["Move the money in","Only what's left after debt and buffer."]]],["Buy one index fund",[["Choose S&P 500, total market or global","One fund that holds hundreds of companies at once."],["Check the fee is low","Look for a yearly fee (TER) of 0.2% or less."],["Buy it, then set a monthly buy","Most brokers can buy the fund for you every month."]]],["Don't touch it",[["Move the app off your home screen","Checking every day makes you want to sell."],["Keep buying when it drops","Drops are normal. You're buying at a lower price."]]]];
   function renderSteps(){
     var rows="",n=0,d=0,tot=0;
     STEPS.forEach(function(g,i){rows+='<tr class="group"><td class="n"></td><td colspan="3"><div class="c"><em>'+(i+1)+'</em>'+g[0]+'</div></td></tr>';
@@ -521,13 +529,13 @@ body.in #night{display:none}
     [].forEach.call(document.querySelectorAll("#steps-body .chk"),function(b){b.addEventListener("click",function(){S.done[b.dataset.k]=!S.done[b.dataset.k];save();renderSteps();renderHome()})});
   }
 
-  var PLAN=[["start","Saved before starting","$","","What you already have put aside for this. $0 is a perfectly good start."],
-    ["monthly","You save each month","$","/ mo","An amount you can keep doing every month. Small and steady wins."],
-    ["expenses","Monthly expenses","$","","What a normal month costs you: rent, food, bills, transport."],
-    ["debt","Credit card debt","$","","What you owe on credit cards today. Put 0 if none."],
+  var PLAN=[["start","Saved before starting","€","","What you already have put aside for this. €0 is a perfectly good start."],
+    ["monthly","You save each month","€","/ mo","An amount you can keep doing every month. Small and steady wins."],
+    ["expenses","Monthly expenses","€","","What a normal month costs you: rent, food, bills, transport."],
+    ["debt","Credit card debt","€","","What you owe on credit cards today. Put 0 if none."],
     ["buffer","Safety buffer goal","","months","Months of expenses to keep for emergencies. 1 is a start, 3 to 6 is the goal."],
     ["rate","Yearly growth (example)","","%","Only for the example at the bottom. We use 7%. Real years go up and down."],
-    ["years","Years you leave it invested","","years","After $1,000, how long you leave it without selling."]];
+    ["years","Years you leave it invested","","years","After €1,000, how long you leave it without selling."]];
   function renderPlan(){
     var rows="";PLAN.forEach(function(p,i){var v=S[p[0]];
       rows+='<tr><td class="n">'+(i+1)+'</td><td class="name"><div class="c">'+p[1]+'<small class="m">'+p[4]+'</small></div></td><td class="edit'+(p[3]?" has-suf":"")+'" data-cell="B'+(i+1)+'" data-help="<b>'+p[1]+'.</b> '+p[4]+'">'+(p[2]?'<span class="pre">'+p[2]+'</span>':'')+'<input id="in-'+p[0]+'" inputmode="decimal" value="'+Number(v).toLocaleString("en-US")+'" aria-label="'+p[1]+'">'+(p[3]?'<span class="suf">'+p[3]+'</span>':'')+'</td><td class="why"><div class="c">'+p[4]+'</div></td></tr>'});
@@ -544,7 +552,7 @@ body.in #night{display:none}
     $("v-debt").textContent=money(toDebt);$("v-buf").textContent=money(toBuf);$("v-fund").textContent=money(toFund);
     var need=S.buffer*S.expenses;
     $("split-note").innerHTML= S.debt>toDebt?"Card debt still left after this: <b>"+money(S.debt-toDebt)+"</b>. Keep paying it off before investing."
-      : toBuf<need?"Your whole $1,000 becomes your safety net. Your buffer goal needs <b>"+money(need-toBuf)+"</b> more, so keep saving before investing."
+      : toBuf<need?"Your whole €1,000 becomes your safety net. Your buffer goal needs <b>"+money(need-toBuf)+"</b> more, so keep saving before investing."
       : toFund>0?"<b>"+money(toFund)+"</b> goes to work in one broad index fund. The 5 steps show how.":"All of it stays safe for now. That's the right call.";
     var r=S.rate/100,Y=Math.max(1,S.years),m=S.monthly,ends=[],puts=[];
     for(var y=0;y<=Y;y++){ends.push(fv(r,y*12,m,toFund));puts.push(toFund+m*12*y)}
