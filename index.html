@@ -278,7 +278,7 @@ body.in #night{display:none}
       <div class="ref" aria-hidden="true">A1</div>
       <p class="hp"><label>Company <input name="company" tabindex="-1" autocomplete="off"></label></p>
       <input type="email" id="email" name="email" placeholder="you@email.com" autocomplete="email" inputmode="email" aria-label="Your email" required>
-      <button type="submit" id="go">Start my tracker</button>
+      <button type="submit" id="go">Open my tracker</button>
     </form>
     <p class="formnote" id="signin-note">Your email is your account.<br>Enter anytime with a magic link we email you. No password.</p>
     <div class="sent" id="sent"><h2>Check your email.</h2><p>We sent a magic link to <b id="sent-to"></b>. Tap the magic link inside and you're in.</p><form class="cellform" id="codeform" novalidate><input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456" aria-label="6-digit code" required><button type="submit" id="code-go">Sign in</button></form><p class="formnote" id="code-note"></p><button type="button" id="sent-back">Use a different email</button></div>
@@ -444,11 +444,11 @@ body.in #night{display:none}
     if(!sb)listEmail(em);
     if(sb){
       sb.auth.signInWithOtp({email:em,options:{shouldCreateUser:true,emailRedirectTo:location.origin+location.pathname}}).then(function(r){
-        b.disabled=false;b.textContent="Start my tracker";
+        b.disabled=false;b.textContent="Open my tracker";
         if(r.error){note.textContent="We couldn't send the code. Try again in a minute.";note.classList.add("err");return}
         $("sent-to").textContent=em;f.style.display="none";note.style.display="none";$("sent").style.display="block";
       });
-    } else { setTimeout(function(){b.disabled=false;b.textContent="Start my tracker";enter(em)},250) }
+    } else { setTimeout(function(){b.disabled=false;b.textContent="Open my tracker";enter(em)},250) }
   });
   $("codeform").addEventListener("submit",function(ev){
     ev.preventDefault();var c=$("code").value.replace(/\D/g,""),cn=$("code-note"),cb=$("code-go");
