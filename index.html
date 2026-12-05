@@ -231,6 +231,31 @@ body:not(.in)::before{opacity:0}
 #night .vig{position:absolute;inset:0;background:radial-gradient(ellipse 80% 80% at 50% 38%,transparent 55%,rgba(0,0,0,.5))}
 #night canvas{position:absolute;inset:0;width:100%;height:100%}
 body.in #night{display:none}
+
+.eyebrow{margin:0 0 4px;font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--lime)}
+.pv{position:relative;width:min(880px,calc(100vw - 32px));margin:40px auto 0;align-self:center;text-align:left;pointer-events:none}
+.pv .glow{position:absolute;inset:8% 6% auto;height:70%;background:radial-gradient(closest-side,rgba(200,245,138,.10),transparent);filter:blur(40px);z-index:-1}
+.pv .win{-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent);border:1px solid var(--line);border-radius:16px;background:linear-gradient(#1A1F2A,#141922);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 40px 120px -20px rgba(0,0,0,.7);overflow:hidden}
+.pv .bar{display:flex;align-items:center;gap:18px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.pv .dots{display:flex;gap:6px}.pv .dots i{width:9px;height:9px;border-radius:50%;background:#2C3340}
+.pv .tabs{display:flex;gap:4px;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden}
+.pv .tabs span{padding:5px 11px;border-radius:999px}.pv .tabs .on{background:var(--cell2);color:var(--text);border:1px solid var(--line)}
+.pv .body{padding:28px 30px 34px}
+.pv .lbl{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.pv .big{font-size:clamp(34px,5vw,48px);font-weight:900;letter-spacing:-.03em;margin:6px 0 16px;font-feature-settings:"tnum" 1}
+.pv .big small{font-size:.5em;color:var(--dim);font-weight:700;letter-spacing:-.01em}
+.pv .cells{display:grid;grid-template-columns:repeat(10,1fr);gap:6px}
+.pv .cells i{height:14px;border-radius:999px;background:var(--cell);border:1px solid var(--line);transition:background .35s,border-color .35s}
+.pv .cells i.on{background:var(--lime);border-color:var(--lime)}
+.pv .to{margin:14px 0 22px;font-size:14px;color:var(--muted);text-wrap:balance}.pv .to b{color:var(--text);font-weight:500}
+.pv table{width:100%;border-collapse:collapse;font-size:13.5px;font-feature-settings:"tnum" 1}
+.pv th{text-align:left;font-weight:500;font-size:11.5px;color:var(--dim);padding:8px 10px;border-bottom:1px solid var(--line)}
+.pv td{padding:10px;border-bottom:1px solid var(--grid);color:var(--text)}
+.pv td+td,.pv th+th{text-align:right}.pv td:first-child{color:var(--muted)}
+.pv .chip{position:absolute;z-index:2;top:-14px;right:-10px;display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:#1E2430;border:1px solid var(--line);font-size:12.5px;font-weight:500;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.pv .chip i{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 10px var(--lime)}
+.pv .big{display:flex;align-items:center;gap:12px}.pv .big .mb{margin-left:auto;width:30px;height:30px;transition:width .9s cubic-bezier(.3,1.4,.5,1),height .9s cubic-bezier(.3,1.4,.5,1)}.pv .big .mb.g{width:52px;height:52px}
+@media (max-width:600px){.pv{margin-top:32px}.pv .body{padding:20px 18px 26px}.pv .tabs span:nth-child(n+3){display:none}.pv .chip{right:6px}}
 </style>
 </head>
 <body>
@@ -259,14 +284,16 @@ body.in #night{display:none}
         <g id="sb-eyes"><ellipse cx="-30" cy="-4" rx="8.5" ry="10.6" fill="#0E1117"/><ellipse cx="18" cy="-4" rx="8.5" ry="10.6" fill="#0E1117"/></g>
       </g>
     </svg>
+    <p class="eyebrow">Free money tracker</p>
     <h1 class="title">Save your first <em>$1,000.</em><br>Then invest it.</h1>
     <form class="cellform" id="signin" novalidate>
       <div class="ref" aria-hidden="true">A1</div>
       <p class="hp"><label>Company <input name="company" tabindex="-1" autocomplete="off"></label></p>
       <input type="email" id="email" name="email" placeholder="you@email.com" autocomplete="email" inputmode="email" aria-label="Your email" required>
-      <button type="submit" id="go">Continue</button>
+      <button type="submit" id="go">Start my tracker</button>
     </form>
-    <p class="formnote" id="signin-note">Your email is your account. Free, no password.</p>
+    <p class="formnote" id="signin-note">Free. Your email is your login.</p>
+<div class="pv" id="pv" aria-hidden="true"><div class="glow"></div><div class="chip"><i></i>On track · June</div><div class="win"><div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="tabs"><span class="on">Overview</span><span>Monthly log</span><span>5 steps</span><span>Plan</span></div></div><div class="body"><div class="lbl">Saved toward your first $1,000</div><div class="big">$400 <small>/ $1,000</small><svg class="mb" viewBox="-110 -110 220 220"><defs><clipPath id="mbc"><circle r="100"/></clipPath></defs><g clip-path="url(#mbc)"><rect x="-100" y="-100" width="200" height="200" fill="#C3C9D6"/><circle cx="-14" cy="-14" r="97" fill="#FBF8EE"/></g><ellipse cx="-30" cy="-4" rx="8.5" ry="10.6" fill="#0E1117"/><ellipse cx="18" cy="-4" rx="8.5" ry="10.6" fill="#0E1117"/></svg></div><div class="cells"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="to"><b>$600 to go.</b> At $150 a month, you're there by June.</p><table><thead><tr><th>Month</th><th>Saved</th><th>Total</th></tr></thead><tbody><tr><td>Sep</td><td>$100</td><td>$100</td></tr><tr><td>Oct</td><td>$150</td><td>$250</td></tr><tr><td>Nov</td><td>$150</td><td>$400</td></tr></tbody></table></div></div></div>
     <div class="sent" id="sent"><h2>Check your inbox.</h2><p>We sent an email to <b id="sent-to"></b>. Tap the link in it, or type the 6-digit code here.</p><form class="cellform" id="codeform" novalidate><input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456" aria-label="6-digit code" required><button type="submit" id="code-go">Sign in</button></form><p class="formnote" id="code-note"></p><button type="button" id="sent-back">Use a different email</button></div>
   </div>
   <div class="foot"><span>© 2026 Snowball Society</span><span><a href="privacy/">Privacy</a> · Not financial advice</span></div>
@@ -420,7 +447,7 @@ body.in #night{display:none}
     $("a-where-sub").textContent=sb?"Sign in on any device with this email to see it.":"Sign in here with the same email to pick up where you left off.";
     boot();
   }
-  if(CFG){$("signin-note").textContent="Your email is your account. Sign in on any device. Free, no password."}
+  if(CFG){$("signin-note").textContent="Free. Your email is your login."}
   $("signin").addEventListener("submit",function(ev){
     ev.preventDefault();
     var f=ev.target, em=$("email").value.trim().toLowerCase(), note=$("signin-note");
@@ -430,11 +457,11 @@ body.in #night{display:none}
     if(!sb)listEmail(em);
     if(sb){
       sb.auth.signInWithOtp({email:em,options:{shouldCreateUser:true,emailRedirectTo:location.origin+location.pathname}}).then(function(r){
-        b.disabled=false;b.textContent="Continue";
+        b.disabled=false;b.textContent="Start my tracker";
         if(r.error){note.textContent="We couldn't send the code. Try again in a minute.";note.classList.add("err");return}
         $("sent-to").textContent=em;f.style.display="none";note.style.display="none";$("sent").style.display="block";
       });
-    } else { setTimeout(function(){b.disabled=false;b.textContent="Continue";enter(em)},250) }
+    } else { setTimeout(function(){b.disabled=false;b.textContent="Start my tracker";enter(em)},250) }
   });
   $("codeform").addEventListener("submit",function(ev){
     ev.preventDefault();var c=$("code").value.replace(/\D/g,""),cn=$("code-note"),cb=$("code-go");
@@ -617,5 +644,6 @@ body.in #night{display:none}
   addEventListener("resize",size);size();requestAnimationFrame(draw);
 })();
 </script>
+<script>(function(){var c=document.querySelectorAll("#pv .cells i");if(!c.length)return;var r=matchMedia("(prefers-reduced-motion: reduce)").matches||/still/.test(location.search);var m=document.querySelector("#pv .mb");if(m)r?m.classList.add("g"):setTimeout(function(){m.classList.add("g")},700);for(var i=0;i<4;i++)(function(i){r?c[i].classList.add("on"):setTimeout(function(){c[i].classList.add("on")},700+i*220)})(i)})()</script>
 </body>
 </html>
