@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0E1117">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="../favicon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="First $1,000">
+<meta name="description" content="Save your first $1,000, then put it to work. A free tracker from Snowball Society. Your email is your account.">
+<title>First $1,000 · Snowball Society</title>
+<style>
+@font-face{font-family:"Satoshi";src:url(../fonts/Satoshi-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Satoshi";src:url(../fonts/Satoshi-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Satoshi";src:url(../fonts/Satoshi-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Satoshi";src:url(../fonts/Satoshi-Black.woff2) format("woff2");font-weight:900;font-display:swap}
+:root{
+  --bg:#0E1117; --cell:#12161E; --cell2:#171C26; --grid:rgba(242,240,232,.07); --line:rgba(242,240,232,.12);
+  --text:#F2F0E8; --muted:#8D94A3; --dim:#5C6372; --lime:#C8F58A; --red:#FF7A73;
+  --f:"Satoshi","Helvetica Neue",Arial,sans-serif; --gut:max(16px,env(safe-area-inset-left));
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text)}
+body{font:400 15px/1.5 var(--f);-webkit-font-smoothing:antialiased;font-feature-settings:"tnum" 1}
+button,input{font:inherit;color:inherit}
+a{color:inherit}
+::selection{background:var(--lime);color:#0E1117}
+/* the sheet: faint grid behind everything */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:120px 44px;mask-image:linear-gradient(180deg,#000 0,rgba(0,0,0,.35) 70%,transparent)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:0 var(--gut)}
+.lbl{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.mono{font-feature-settings:"tnum" 1}
+
+/* ---------- sign in ---------- */
+#auth{position:relative;z-index:1;min-height:100svh;display:flex;flex-direction:column}
+#auth .top{display:flex;justify-content:space-between;align-items:center;padding:22px var(--gut)}
+.wm{display:block;width:118px;height:auto}
+#auth .top a.back{font-size:13px;color:var(--muted);text-decoration:none}
+#auth .top a.back:hover{color:var(--text)}
+.hero{flex:1;display:grid;grid-template-columns:1.25fr .9fr;gap:56px;align-items:end;max-width:1240px;width:100%;margin:0 auto;padding:40px var(--gut) 56px}
+.hero h1{font-weight:900;font-size:clamp(56px,8.6vw,132px);line-height:.9;letter-spacing:-.045em;margin:18px 0 28px}
+.hero h1 em{font-style:normal;color:var(--lime)}
+.hero .sub{font-size:clamp(17px,1.6vw,20px);color:var(--muted);max-width:30ch;margin:0 0 32px;text-wrap:pretty}
+.hero .sub b{color:var(--text);font-weight:500}
+.cellform{display:flex;max-width:560px;border:1px solid var(--line);background:var(--cell);border-radius:4px;transition:border-color .2s}
+.cellform:focus-within{border-color:var(--lime);box-shadow:0 0 0 3px rgba(200,245,138,.12)}
+.cellform .ref{display:grid;place-items:center;width:52px;flex:none;border-right:1px solid var(--line);font-size:12px;font-weight:700;color:var(--dim)}
+.cellform input{flex:1;min-width:0;border:0;background:transparent;height:60px;padding:0 16px;font-size:17px;outline:0}
+.cellform input::placeholder{color:var(--dim)}
+.cellform button{flex:none;border:0;margin:6px;padding:0 22px;border-radius:2px;background:var(--lime);color:#0E1117;font-weight:700;font-size:15px;cursor:pointer;transition:transform .15s}
+.cellform button:active{transform:scale(.97)}
+.cellform button[disabled]{opacity:.6}
+.formnote{margin:12px 0 0;font-size:13px;color:var(--dim)}
+.formnote.err{color:var(--red)}
+.sent{display:none;max-width:560px;border:1px solid var(--line);background:var(--cell);border-radius:4px;padding:22px 20px}
+.sent h2{margin:0 0 6px;font-size:22px;font-weight:700;letter-spacing:-.01em}
+.sent p{margin:0;color:var(--muted)}
+.sent button{margin-top:14px;background:none;border:0;padding:0;color:var(--lime);font-weight:500;cursor:pointer}
+.promise{border:1px solid var(--line);border-radius:4px;background:rgba(18,22,30,.85);backdrop-filter:blur(6px);overflow:hidden}
+.promise .row{display:grid;grid-template-columns:44px 1fr;border-top:1px solid var(--grid)}
+.promise .row:first-child{border-top:0}
+.promise .n{display:grid;place-items:center;border-right:1px solid var(--grid);font-size:12px;color:var(--dim);font-weight:700}
+.promise .c{padding:16px 18px}
+.promise .c b{display:block;font-weight:700;font-size:16px;margin-bottom:2px}
+.promise .c span{color:var(--muted);font-size:14px}
+.promise .head{display:grid;grid-template-columns:44px 1fr;background:var(--cell2);border-bottom:1px solid var(--line)}
+.promise .head div{padding:8px 0;font-size:11px;font-weight:700;color:var(--dim);text-align:center}
+.promise .head div+div{text-align:left;padding-left:18px;border-left:1px solid var(--grid)}
+.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px var(--gut);border-top:1px solid var(--grid);font-size:12px;color:var(--dim)}
+.foot a{color:var(--muted)}
+#ball{position:absolute;right:max(24px,6vw);top:86px;width:84px;z-index:0}
+@media (max-width:900px){.hero{grid-template-columns:1fr;gap:36px;align-items:start;padding-top:28px}#ball{width:58px;top:72px}}
+
+/* ---------- app ---------- */
+#app{display:none;position:relative;z-index:1;min-height:100svh;padding-bottom:64px}
+body.in #auth{display:none}
+body.in #app{display:block}
+.bar{position:sticky;top:0;z-index:20;background:rgba(14,17,23,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:20px;height:60px}
+.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1}
+.tabs::-webkit-scrollbar{display:none}
+.tab{border:0;background:none;padding:8px 12px;border-radius:2px;color:var(--muted);font-weight:500;font-size:14px;cursor:pointer;white-space:nowrap}
+.tab:hover{color:var(--text)}
+.tab[aria-selected=true]{color:#0E1117;background:var(--text)}
+.me{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:999px;padding:4px 12px 4px 4px;background:var(--cell);cursor:pointer;font-size:13px;color:var(--muted);max-width:260px}
+.me i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--lime);color:#0E1117;font-style:normal;font-weight:900;display:grid;place-items:center;font-size:13px}
+.me span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fx{border-bottom:1px solid var(--line);background:rgba(18,22,30,.9)}
+.fx .wrap{display:grid;grid-template-columns:64px 34px 1fr;align-items:stretch;min-height:40px}
+.fx .ref{display:grid;place-items:center;border-right:1px solid var(--grid);font-size:12px;font-weight:700;color:var(--text)}
+.fx .f{display:grid;place-items:center;border-right:1px solid var(--grid);font-style:italic;color:var(--dim);font-size:13px}
+.fx .t{display:flex;align-items:center;padding:8px 14px;font-size:13.5px;color:var(--muted);line-height:1.4}
+.fx .t b{color:var(--text);font-weight:500;margin-right:6px}
+.page{padding-top:44px}
+.page[hidden]{display:none}
+.ph{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.ph h1{margin:8px 0 0;font-weight:900;font-size:clamp(36px,5vw,64px);line-height:.95;letter-spacing:-.035em}
+.ph p{margin:10px 0 0;color:var(--muted);max-width:52ch}
+
+/* big number */
+.big{font-weight:900;font-size:clamp(88px,17vw,220px);line-height:.82;letter-spacing:-.055em;margin:18px 0 0;display:flex;align-items:baseline;gap:.12em;flex-wrap:wrap}
+.big small{font-size:.24em;letter-spacing:-.02em;color:var(--dim);font-weight:700}
+.cells10{display:grid;grid-template-columns:repeat(10,1fr);border:1px solid var(--line);border-radius:3px;overflow:hidden;margin-top:28px}
+.cells10 div{height:44px;border-left:1px solid var(--grid);background:var(--cell);position:relative}
+.cells10 div:first-child{border-left:0}
+.cells10 div b{position:absolute;inset:0;width:0;background:var(--lime);transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.cells10 div span{position:absolute;left:8px;bottom:6px;font-size:10px;font-weight:700;color:var(--dim);z-index:1;mix-blend-mode:difference}
+.stats3{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-top:0;border-radius:0 0 3px 3px;overflow:hidden}
+.stats3>div{padding:16px 18px;border-left:1px solid var(--grid);background:rgba(18,22,30,.7)}
+.stats3>div:first-child{border-left:0}
+.stats3 strong{display:block;font-size:clamp(20px,2.4vw,28px);font-weight:700;letter-spacing:-.02em;margin-top:4px}
+.goalnote{margin:22px 0 0;color:var(--muted);font-size:clamp(17px,1.8vw,21px);max-width:60ch}
+.goalnote b{color:var(--text);font-weight:500}
+
+/* sheets (rows-style tables) */
+.sheet{border:1px solid var(--line);border-radius:3px;background:rgba(18,22,30,.88);overflow:hidden;margin-top:36px}
+.sheet .title{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);background:var(--cell2)}
+.sheet .title h2{margin:0;font-size:15px;font-weight:700}
+.sheet .title span{font-size:12px;color:var(--dim)}
+.grid{width:100%;border-collapse:collapse}
+.grid th{height:28px;font-size:11px;font-weight:700;color:var(--dim);text-align:left;padding:0 14px;border-left:1px solid var(--grid);border-bottom:1px solid var(--line);background:rgba(23,28,38,.6)}
+.grid th:first-child,.grid td.n{width:44px;text-align:center;padding:0;border-left:0}
+.grid td{border-left:1px solid var(--grid);border-top:1px solid var(--grid);padding:0;height:48px;vertical-align:middle}
+.grid tr:first-child td{border-top:0}
+.grid td.n{font-size:12px;color:var(--dim);font-weight:700;background:rgba(23,28,38,.6)}
+.grid td .c{padding:10px 14px}
+.grid td .c small{display:block;color:var(--dim);font-size:12.5px;line-height:1.4;margin-top:2px}
+.grid td.name .c{font-weight:500}
+.grid td.why .c{color:var(--muted);font-size:13.5px;line-height:1.45}
+.grid td.num .c{text-align:right;font-weight:700}
+.grid td input{width:100%;height:48px;border:0;background:transparent;padding:0 14px;font-size:16px;font-weight:700;outline:0;text-align:right}
+.grid td input::placeholder{color:var(--dim);font-weight:400}
+.grid td.edit{background:rgba(200,245,138,.03);position:relative;cursor:text}
+.grid td.edit:focus-within{box-shadow:inset 0 0 0 2px var(--lime);background:rgba(200,245,138,.06)}
+.grid td.edit .pre{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--dim);font-weight:700;pointer-events:none}
+.grid td.edit .suf{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--dim);font-size:13px;pointer-events:none}
+.grid td.edit.has-suf input{padding-right:64px}
+.grid td.left input{text-align:left}
+.grid .lime{color:var(--lime)} .grid .red{color:var(--red)}
+.grid tr.done .c{color:var(--dim)}
+.grid tr.done td.name .c{text-decoration:line-through;text-decoration-color:var(--dim)}
+.chk{width:22px;height:22px;border-radius:3px;border:1.5px solid var(--line);background:none;display:block;margin:0 auto;cursor:pointer;position:relative}
+.chk[aria-pressed=true]{background:var(--lime);border-color:var(--lime)}
+.chk[aria-pressed=true]::after{content:"";position:absolute;left:6px;top:2px;width:6px;height:11px;border:solid #0E1117;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.grid tr.group td{height:40px;background:var(--cell2)}
+.grid tr.group td .c{font-weight:700;font-size:13px;letter-spacing:.02em}
+.grid tr.group td .c em{font-style:normal;color:var(--lime);margin-right:8px}
+.rowbtns{display:flex;gap:8px;padding:12px 14px;border-top:1px solid var(--line)}
+.btn{border:1px solid var(--line);background:var(--cell);border-radius:2px;padding:10px 16px;font-weight:700;font-size:14px;cursor:pointer}
+.btn:hover{border-color:var(--muted)}
+.btn.lime{background:var(--lime);border-color:var(--lime);color:#0E1117}
+.btn.ghost{background:none}
+.btn.danger{color:var(--red)}
+.x{border:0;background:none;color:var(--dim);cursor:pointer;width:100%;height:48px;font-size:18px}
+.x:hover{color:var(--red)}
+.split{display:flex;height:10px;gap:3px;margin:0}
+.split div{border-radius:1px;transition:flex-grow .5s}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:3px;overflow:hidden;margin-top:36px;background:rgba(18,22,30,.88)}
+.two>div{padding:22px 20px}
+.two>div+div{border-left:1px solid var(--line)}
+.two h3{margin:8px 0 6px;font-size:20px;font-weight:700;letter-spacing:-.01em}
+.two p{margin:0 0 16px;color:var(--muted)}
+.quick{display:flex;border:1px solid var(--line);border-radius:3px;overflow:hidden;background:var(--cell);margin-top:14px}
+.quick:focus-within{border-color:var(--lime)}
+.quick b{display:grid;place-items:center;padding:0 12px;color:var(--dim);border-right:1px solid var(--grid)}
+.quick input{flex:1;min-width:0;border:0;background:none;height:50px;padding:0 14px;font-size:18px;font-weight:700;outline:0}
+.quick button{border:0;background:var(--lime);color:#0E1117;font-weight:700;padding:0 20px;cursor:pointer}
+.big-quick{max-width:560px;margin-top:28px}.big-quick b{font-size:13px;font-weight:700;color:var(--muted);padding:0 16px}.big-quick input{height:60px;font-size:17px}.big-quick input::placeholder{font-weight:500;color:var(--dim)}.big-quick button{padding:0 26px}
+#n-line a{color:var(--text);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.growbig{font-weight:900;font-size:clamp(56px,9vw,120px);line-height:.85;letter-spacing:-.05em;color:var(--lime);margin:10px 0 0}
+svg.chart{display:block;width:100%;height:200px;margin-top:22px}
+.legal{margin-top:48px;padding-top:18px;border-top:1px solid var(--grid);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--dim)}
+.legal a{color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:var(--text);color:#0E1117;font-weight:700;font-size:14px;padding:10px 16px;border-radius:2px;z-index:50;transition:.25s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.status i{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 3px rgba(200,245,138,.15)}
+.hp{position:absolute!important;left:-9999px!important}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+.reveal.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.cells10 div b{transition:none}}
+@media (max-width:760px){
+  .bar .wrap{gap:10px}.bar .wm{width:84px}.me span{display:none}.me{padding:3px}
+  .fx .wrap{grid-template-columns:52px 1fr}.fx .f{display:none}
+  .stats3{grid-template-columns:1fr}.stats3>div{border-left:0;border-top:1px solid var(--grid)}.stats3>div:first-child{border-top:0}
+  .two{grid-template-columns:1fr}.two>div+div{border-left:0;border-top:1px solid var(--line)}
+  .grid td.why,.grid th.why{display:none}
+  .grid th[style*="width:200px"]{width:38%!important}
+  .hero{grid-template-columns:minmax(0,1fr)}.hero>div{min-width:0}
+  .cellform button{padding:0 16px}
+  .bar .wrap>a{display:none}
+  #p-account .grid thead{display:none}#p-account .grid tr{display:grid;grid-template-columns:44px minmax(0,1fr);border-top:1px solid var(--grid)}#p-account .grid tr:first-child{border-top:0}#p-account .grid td{border:0;height:auto}#p-account .grid td.n{grid-row:span 3}#p-account .grid td .c{padding:8px 14px}#p-account .grid td:last-child .c{text-align:left!important;padding-top:0}#p-account .grid td:last-child:empty{display:none}
+  .grid td.name .c small.m{display:block}
+  .cells10 div span{display:none}
+}
+@media (min-width:761px){.grid td.name .c small.m{display:none}}
+
+#auth .top{justify-content:center;padding:28px var(--gut)}
+#auth .logo{display:block;width:168px;line-height:0}#auth .logo svg{width:100%;height:auto}
+#auth .hero{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;max-width:640px;gap:0;padding:24px var(--gut) 72px}
+#auth .title{font-weight:900;font-size:clamp(34px,5vw,56px);line-height:1.08;letter-spacing:-.035em;margin:0 0 28px;text-wrap:balance}
+#auth .title em{font-style:normal;color:var(--lime)}
+#auth .cellform,#auth .sent{width:100%;text-align:left}
+#auth .formnote{text-align:center}
+@media (max-width:600px){#auth .logo{width:120px}}
+
+/* capsule buttons (Daniela 2026-12-05) */
+.btn,.tab,.cellform button,.quick button,.toast{border-radius:999px!important}
+.cellform{border-radius:999px!important;padding-left:6px}
+.cellform .ref{display:none}
+.cellform input{padding-left:20px}
+.quick{border-radius:999px!important}
+.quick b{border-right:0;padding-left:20px}
+.quick button{margin:5px}
+.sent{border-radius:20px}
+#sbball{display:block;width:clamp(84px,10vw,124px);height:auto;margin:0 auto 18px;cursor:pointer;overflow:visible}
+
+/* night stage + snowfall on landing (matches our videos, Daniela 2026-12-05) */
+body:not(.in){background:linear-gradient(180deg,#070A12 0%,#121B2B 72%,#1B2638 100%) fixed}
+body:not(.in)::before{opacity:0}
+#night{position:fixed;inset:0;pointer-events:none;z-index:0}
+#night .key{position:absolute;left:50%;top:-20vh;width:120vmax;height:90vh;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(157,182,232,.22),rgba(111,140,200,.06) 55%,transparent)}
+#night .vig{position:absolute;inset:0;background:radial-gradient(ellipse 80% 80% at 50% 38%,transparent 55%,rgba(0,0,0,.5))}
+#night canvas{position:absolute;inset:0;width:100%;height:100%}
+body.in #night{display:none}
+</style>
+</head>
+<body>
+
+<!-- Netlify Forms needs a static copy of the form to detect it -->
+<form name="tracker-signup" data-netlify="true" netlify-honeypot="company" hidden><input name="email"><input name="company"></form>
+
+<!-- ================= SIGN IN ================= -->
+<div id="night" aria-hidden="true"><div class="key"></div><canvas id="snowc"></canvas><div class="vig"></div></div>
+<section id="auth">
+  <div class="top"><a class="logo" href="../" aria-label="Snowball Society"><svg class="wm" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="-12 -12 1317.00 504.75">
+  <g id="snowball">
+    <path fill="#FBF8EE" fill-rule="evenodd" d="M51.12 239.59 C50.71 239.54 49.19 239.38 47.75 239.23 C39.54 238.37 29.92 235.70 23.07 232.38 C2.04 222.20 -6.00 201.44 4.82 185.25 C11.50 175.26 21.69 169.78 34.41 169.33 C42.34 169.04 47.12 170.11 61.10 175.29 C71.44 179.13 75.43 179.98 81.62 179.66 C94.51 179.01 100.94 171.38 96.18 162.40 C95.09 160.34 93.24 158.55 87.50 153.97 C81.17 148.91 77.99 145.56 75.41 141.20 C66.88 126.77 75.25 109.11 95.50 98.77 C123.71 84.38 159.46 88.35 166.83 106.70 C169.31 112.89 166.12 121.32 159.67 125.59 C153.04 129.98 146.71 130.33 136.51 126.88 C127.03 123.68 118.46 125.33 115.73 130.88 C112.86 136.70 117.29 141.47 134.88 151.54 C143.94 156.73 149.76 158.21 155.37 156.74 C162.82 154.78 167.35 151.21 185.37 133.05 C209.24 108.99 217.87 103.05 229.62 102.58 C242.63 102.06 251.65 109.83 252.62 122.38 C253.11 128.66 255.19 131.54 259.65 132.14 C263.91 132.70 266.87 130.76 281.75 117.66 C287.21 112.86 295.40 107.71 300.48 105.89 C311.53 101.94 323.26 103.80 330.11 110.58 C338.00 118.39 340.25 127.18 338.61 143.72 C337.14 158.44 341.35 166.71 350.25 166.60 C356.14 166.52 359.50 163.77 368.79 151.41 C381.64 134.31 389.71 126.30 403.50 116.95 C441.50 91.19 482.53 92.59 501.82 120.31 C503.85 123.23 504.54 124.47 507.50 130.58 C511.12 138.05 517.77 139.36 523.77 133.81 C525.85 131.88 528.58 128.53 531.59 124.19 C541.64 109.76 551.20 102.91 561.78 102.56 C573.84 102.16 581.42 108.86 580.92 119.50 C580.68 124.70 579.02 128.81 572.83 139.57 C567.66 148.56 566.46 151.29 565.94 155.19 C564.77 163.86 570.72 168.94 578.59 165.99 C584.71 163.70 594.72 153.80 604.07 140.78 C613.75 127.30 618.35 122.88 626.24 119.48 C637.90 114.45 650.43 119.51 654.01 130.71 C655.50 135.35 655.90 141.70 654.99 146.12 C653.08 155.37 653.90 163.17 657.12 166.38 C665.02 174.29 678.95 164.24 683.26 147.52 C684.16 144.02 684.54 140.61 684.75 134.00 C685.09 123.67 686.19 119.30 689.88 113.74 C694.81 106.29 701.97 102.37 710.62 102.38 C715.23 102.39 716.63 102.68 719.93 104.32 C727.54 108.11 731.79 114.95 733.14 125.61 C733.99 132.37 735.61 134.73 739.42 134.74 C744.08 134.76 746.09 131.86 752.36 116.05 C759.82 97.22 766.12 83.21 771.99 72.38 C773.41 69.76 775.38 66.11 776.37 64.25 C777.35 62.39 779.22 59.17 780.52 57.09 C781.81 55.01 783.53 52.25 784.32 50.96 C794.73 34.13 804.92 21.38 816.00 11.34 C820.11 7.61 826.43 3.67 831.12 1.92 C838.62 -0.87 846.38 -0.59 852.00 2.68 C859.29 6.93 862.20 16.36 859.22 26.07 C855.59 37.93 847.19 49.89 824.35 75.75 C820.64 79.95 813.31 88.39 810.16 92.07 C801.94 101.71 798.61 108.55 800.55 111.85 C801.95 114.23 804.47 114.33 811.54 112.28 C827.11 107.76 840.06 108.49 851.75 114.53 C861.24 119.44 866.93 125.81 871.24 136.36 C873.77 142.58 875.36 144.44 879.22 145.74 C883.64 147.23 888.18 145.53 893.97 140.21 C929.22 107.85 970.21 93.50 998.88 103.50 C1013.30 108.53 1022.21 118.88 1024.02 132.70 C1024.39 135.50 1024.20 142.86 1023.64 147.62 C1022.06 161.04 1026.79 169.35 1035.62 168.68 C1039.57 168.38 1044.08 165.66 1047.11 161.75 C1049.73 158.37 1050.91 155.31 1053.23 145.92 C1056.26 133.62 1059.29 124.72 1065.70 109.25 C1069.90 99.09 1079.38 81.18 1085.82 71.25 C1091.47 62.52 1092.59 60.89 1096.55 55.62 C1121.74 22.12 1143.74 5.29 1160.65 6.59 C1175.09 7.70 1184.32 20.19 1181.50 34.80 C1178.06 52.63 1166.01 68.30 1134.27 96.23 C1105.55 121.49 1092.99 139.06 1093.00 153.96 C1093.01 170.09 1106.78 177.39 1124.47 170.64 C1138.06 165.45 1148.66 153.71 1154.73 137.12 C1155.92 133.89 1157.27 130.32 1159.45 124.62 C1172.98 89.40 1193.95 55.80 1214.77 35.96 C1229.41 22.01 1239.91 16.19 1249.75 16.57 C1268.83 17.29 1274.96 37.25 1263.51 61.38 C1256.81 75.52 1246.40 88.71 1225.75 109.25 C1209.44 125.46 1205.61 129.67 1200.89 136.50 C1193.89 146.64 1190.95 156.70 1192.88 164.00 C1195.67 174.57 1204.83 180.34 1218.88 180.35 C1226.60 180.36 1233.69 178.33 1247.88 172.06 C1259.51 166.92 1263.87 165.83 1271.83 166.07 C1285.09 166.46 1292.93 173.66 1292.85 185.38 C1292.74 201.09 1275.48 216.35 1244.96 227.71 C1219.37 237.24 1193.22 238.60 1178.38 231.18 C1172.45 228.22 1167.38 223.82 1162.76 217.63 C1159.01 212.62 1157.52 211.63 1153.75 211.64 C1150.94 211.65 1149.49 212.33 1144.88 215.80 C1129.45 227.38 1117.20 232.41 1103.12 232.92 C1090.23 233.40 1081.01 229.33 1070.10 218.35 C1063.97 212.18 1063.82 212.08 1060.87 212.31 C1058.89 212.47 1057.97 212.97 1053.65 216.25 C1042.33 224.84 1034.27 228.06 1024.00 228.10 C1010.90 228.14 1000.98 223.23 992.77 212.63 C987.69 206.07 985.49 204.61 980.25 204.32 C975.23 204.05 973.31 204.92 961.00 213.05 C946.78 222.43 935.51 226.63 921.42 227.76 C904.32 229.14 887.57 221.30 879.75 208.26 C874.55 199.58 869.82 196.19 863.50 196.58 C858.20 196.91 855.83 198.09 845.12 205.76 C838.01 210.85 832.75 214.28 827.82 217.04 C791.57 237.35 754.64 229.64 742.54 199.24 C741.22 195.93 740.35 193.17 738.90 187.79 C736.29 178.06 731.18 174.88 724.00 178.50 C721.33 179.85 718.60 182.83 713.33 190.19 C697.56 212.18 682.12 223.97 664.61 227.39 C647.13 230.81 630.44 222.85 621.47 206.81 C617.50 199.73 614.34 197.25 609.63 197.55 C607.06 197.72 605.11 198.83 601.00 202.45 C593.93 208.68 590.78 211.36 588.38 213.17 C567.80 228.67 547.43 231.36 531.35 220.71 C522.75 215.01 518.09 208.40 514.10 196.26 C511.62 188.71 509.51 186.76 504.15 187.05 C499.75 187.30 497.64 188.65 490.01 196.14 C483.91 202.12 478.71 206.76 474.84 209.66 C447.34 230.35 417.38 234.01 395.12 219.40 C391.68 217.13 390.00 215.58 385.97 210.92 C381.37 205.61 380.35 204.85 377.00 204.23 C373.50 203.59 370.86 204.75 365.60 209.24 C349.22 223.23 334.70 229.20 319.93 228.04 C302.14 226.65 289.84 216.05 286.95 199.62 C286.39 196.45 286.30 193.10 286.50 182.38 C286.63 175.32 285.94 172.90 283.01 170.16 C275.23 162.88 262.88 169.89 245.03 191.70 C228.38 212.06 221.36 218.29 210.50 222.32 C200.28 226.12 189.46 223.92 182.57 216.66 C178.43 212.30 176.94 205.90 178.27 198.18 C179.45 191.37 176.89 187.23 171.52 187.26 C167.61 187.27 166.16 188.22 150.44 201.04 C120.87 225.13 96.22 236.53 67.53 239.37 C64.10 239.71 53.45 239.85 51.12 239.59 Z M805.60 173.87 C814.02 171.69 821.11 166.79 824.81 160.60 C828.23 154.88 828.06 148.96 824.35 145.00 C816.49 136.59 795.61 143.34 788.76 156.50 C782.56 168.43 791.41 177.56 805.60 173.87 Z M438.75 168.61 C445.71 167.29 454.33 161.80 458.39 156.11 C468.60 141.81 454.77 130.43 436.53 138.12 C419.73 145.22 414.84 162.35 428.09 167.70 C431.23 168.97 435.11 169.30 438.75 168.61 Z M945.34 168.49 C951.80 167.59 960.06 163.06 966.47 156.88 C980.53 143.34 971.24 131.54 952.09 138.64 C942.05 142.35 933.81 150.13 932.03 157.55 C930.33 164.67 936.48 169.72 945.34 168.49 Z"/>
+  </g>
+  <g id="society">
+    <path fill="#FBF8EE" fill-rule="evenodd" d="M961.88 480.59 C961.46 480.54 960.08 480.38 958.80 480.23 C932.59 477.19 915.50 459.01 919.34 438.25 C923.13 417.73 941.82 402.97 967.20 400.47 C974.11 399.79 983.83 400.65 1002.50 403.61 C1026.33 407.37 1045.81 400.97 1060.69 384.48 C1071.64 372.34 1075.65 363.90 1072.18 360.31 C1070.18 358.23 1067.97 358.58 1060.35 362.21 C1047.77 368.18 1037.44 368.83 1027.41 364.29 C1022.95 362.26 1019.76 359.51 1015.49 354.01 C1007.94 344.30 1000.07 344.21 986.50 353.71 C973.21 363.01 967.25 366.74 959.88 370.38 C941.93 379.23 924.79 379.43 912.07 370.93 C909.44 369.18 905.36 365.07 902.32 361.11 C897.94 355.42 894.53 353.25 890.00 353.25 C886.51 353.25 884.75 354.07 876.75 359.39 C850.05 377.13 829.53 384.07 811.25 381.51 C799.59 379.89 791.83 375.92 782.38 366.74 C776.75 361.29 774.41 359.86 770.60 359.57 C765.83 359.20 761.98 361.01 752.50 368.07 C734.06 381.81 714.85 384.84 698.38 376.62 C693.54 374.20 688.43 369.84 683.80 364.16 C676.90 355.72 671.04 354.85 662.25 360.97 C636.53 378.87 614.45 387.75 595.64 387.75 C578.63 387.75 563.06 379.59 554.35 366.10 C552.77 363.65 551.79 361.73 549.24 356.07 C546.98 351.05 545.55 348.79 543.48 346.91 C536.89 340.96 528.56 342.37 518.75 351.12 C506.56 361.99 501.68 365.95 494.92 370.47 C483.35 378.20 472.92 382.53 460.75 384.67 C456.66 385.38 446.72 385.31 442.62 384.54 C429.18 381.99 417.58 374.10 411.14 363.09 C407.25 356.46 405.17 354.44 401.12 353.38 C396.16 352.09 391.79 353.97 384.25 360.61 C367.03 375.79 354.33 383.97 337.38 390.80 C311.41 401.27 281.06 401.28 262.94 390.82 C250.69 383.76 244.12 371.89 246.12 360.44 C248.57 346.38 261.36 335.82 277.38 334.64 C282.96 334.23 289.94 335.50 301.19 338.97 C311.13 342.04 315.26 342.78 319.49 342.26 C329.52 341.05 334.75 335.43 332.40 328.41 C331.23 324.96 329.68 323.27 323.00 318.26 C318.60 314.96 314.91 311.47 312.80 308.62 C300.64 292.24 313.06 271.24 340.38 262.03 C362.26 254.65 385.46 255.43 396.77 263.93 C404.63 269.84 406.16 278.74 400.52 285.83 C395.10 292.65 385.42 295.18 375.38 292.40 C368.35 290.46 367.58 290.29 364.74 290.12 C351.17 289.32 345.49 298.48 354.79 306.16 C359.86 310.36 372.26 317.59 377.62 319.49 C389.82 323.79 401.46 319.57 412.69 306.75 C417.11 301.70 424.70 294.20 429.00 290.60 C449.40 273.56 476.10 264.61 496.48 268.00 C513.91 270.89 526.19 279.10 534.10 293.13 C538.52 300.97 540.51 302.93 545.30 304.16 C550.53 305.50 555.07 303.43 566.00 294.75 C578.65 284.70 588.95 278.38 600.38 273.68 C625.56 263.30 648.00 266.16 655.34 280.68 C659.55 289.01 654.11 300.58 644.04 304.73 C637.76 307.32 633.11 307.39 625.62 305.00 C621.32 303.63 619.14 303.32 616.31 303.68 C603.28 305.34 593.16 316.76 595.75 326.89 C599.60 341.92 627.05 340.99 656.20 324.85 C667.60 318.54 675.24 311.75 679.94 303.75 C689.30 287.83 699.48 280.51 711.50 281.08 C724.54 281.69 730.79 292.47 725.87 305.89 C723.52 312.30 722.95 314.30 722.81 316.77 C722.19 328.08 732.19 333.41 744.63 328.39 C752.97 325.03 758.45 319.54 762.38 310.62 C767.65 298.66 773.61 290.12 781.46 283.27 C802.89 264.57 828.12 258.70 846.88 268.06 C856.03 272.63 861.39 282.46 859.61 291.41 C856.70 306.03 844.64 317.43 822.75 326.25 C816.46 328.79 815.27 329.74 815.05 332.38 C814.42 339.98 831.47 341.53 850.25 335.59 C865.81 330.67 878.07 323.74 890.22 312.99 C898.37 305.78 900.73 297.45 895.41 294.69 C894.51 294.23 893.77 294.14 889.75 293.98 C883.51 293.75 881.31 293.04 878.48 290.34 C871.22 283.41 875.02 271.06 886.09 265.64 C891.58 262.95 893.79 262.52 903.50 262.26 C910.97 262.06 912.11 261.84 916.12 259.81 C920.34 257.69 924.18 253.63 928.14 247.12 C935.65 234.81 945.37 228.67 955.71 229.73 C960.05 230.18 962.37 231.19 965.23 233.89 C969.35 237.78 970.27 242.72 968.16 249.58 C966.38 255.36 967.27 258.19 971.23 259.35 C973.06 259.89 974.07 259.86 979.49 259.10 C984.50 258.40 987.10 258.47 990.62 259.37 C997.70 261.19 1002.04 267.62 1000.57 274.11 C997.77 286.41 985.32 293.64 967.70 293.17 C959.46 292.95 956.23 293.42 951.82 295.50 C938.37 301.86 932.61 317.03 940.65 324.92 C951.31 335.39 981.09 326.06 1004.41 304.96 C1008.21 301.52 1009.45 299.99 1012.33 295.20 C1023.00 277.43 1036.16 265.90 1048.55 263.47 C1050.87 263.01 1057.71 263.07 1059.93 263.57 C1065.77 264.87 1070.66 269.37 1072.02 274.69 C1073.71 281.32 1071.44 286.90 1062.45 298.16 C1057.77 304.03 1056.39 307.22 1056.54 311.80 C1056.93 323.56 1071.92 324.40 1087.62 313.55 C1096.59 307.36 1103.63 301.07 1114.46 289.62 C1128.19 275.09 1132.00 271.98 1140.39 268.38 C1146.71 265.67 1154.60 264.97 1159.67 266.67 C1172.22 270.87 1176.51 284.26 1169.76 298.12 C1167.08 303.62 1162.84 310.03 1158.50 315.13 C1157.33 316.50 1155.54 318.64 1154.52 319.88 C1153.49 321.11 1151.74 323.14 1150.62 324.38 C1139.24 336.96 1126.14 355.28 1116.13 372.62 C1114.78 374.96 1112.91 378.11 1111.98 379.62 C1111.05 381.14 1108.97 384.62 1107.36 387.38 C1105.75 390.12 1103.50 393.78 1102.37 395.50 C1101.24 397.22 1099.46 399.92 1098.43 401.50 C1087.61 417.99 1072.44 434.95 1059.62 444.88 C1030.32 467.57 996.63 480.87 968.88 480.71 C965.44 480.69 962.29 480.64 961.88 480.59 Z M468.75 330.02 C479.76 327.58 490.18 317.44 490.10 309.25 C490.03 301.17 481.93 296.65 472.14 299.22 C457.48 303.07 448.19 316.70 454.03 325.79 C456.50 329.64 462.58 331.39 468.75 330.02 Z M809.71 309.61 C821.73 305.53 829.56 297.04 826.56 291.34 C822.59 283.80 807.05 290.22 801.63 301.62 C798.02 309.23 801.29 312.46 809.71 309.61 Z M723.50 267.09 C709.55 264.29 704.52 252.94 711.80 240.65 C717.69 230.70 733.46 226.51 742.56 232.48 C754.67 240.41 751.17 257.31 735.88 264.78 C732.05 266.64 726.47 267.69 723.50 267.09 Z"/>
+  </g>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo1NWMzNTdkYi0zOTgxLTQ0OTUtODVjYS0zZjY3ZDNiYjZlZmQAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaIIBsmEzDMYn+Yl8YlAVamQAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpiMmJkZGE2Yy05MGVjLTQ2NDEtYjUxYi01NGY1ODJiODJjNDVscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNo9wHNGeoCSR/e27hJgU4SVAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgghUTOjUxHPTUXNCaCxY52l5nekvOFp8r7b8Lhnc6bumGkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaJNUiay+bz8g1WC14ltKYaQAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYICWSsonAtES5VS7rVqsIlEv5kUwHGIWn+hO1MmCfD/3KZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GTCfZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjU1YzM1N2RiLTM5ODEtNDQ5NS04NWNhLTNmNjdkM2JiNmVmZC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjFjYmQ5NjY0LTM3N2EtNDg1YS1hOTY0LTE0MzEzZGUwZGMzNXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCFRM6NTEc9NRc0JoLFjnaXmd6S84WnyvtvwuGdzpu6YaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg5w5BQtrJR8tPljRQq5NZhOJRgmWsqPf0ogLGLey8kx2iY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggBrSFT7O3Bz0ckU1sfcb47Yn/G+32iWwmKCi7BlbRdjx0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQHFHDL88ahr/VpwF71CwTgVXO00na0S8XbkIYgwJLNxt4PX+xpuiuuIB840WUrXR0MZCYzLsAqpEFQnk3B0vfXM=</c2pa:manifest></metadata></svg></a></div>
+  <div class="hero">
+    <svg id="sbball" viewBox="-110 -130 220 250" role="img" aria-label="Snowball">
+      <ellipse id="sb-shadow" cx="0" cy="106" rx="66" ry="7" fill="#000" opacity=".35"/>
+      <g id="sb-body">
+        <defs><clipPath id="sb-bc"><circle r="100"/></clipPath></defs>
+        <g clip-path="url(#sb-bc)"><rect x="-100" y="-100" width="200" height="200" fill="#C3C9D6"/><circle cx="-14" cy="-14" r="97" fill="#FBF8EE"/></g>
+        <line x1="-61" y1="-52" x2="-39" y2="-72" stroke="#C3C9D6" stroke-width="10" stroke-linecap="round"/>
+        <g id="sb-eyes"><ellipse cx="-30" cy="-4" rx="8.5" ry="10.6" fill="#0E1117"/><ellipse cx="18" cy="-4" rx="8.5" ry="10.6" fill="#0E1117"/></g>
+      </g>
+    </svg>
+    <h1 class="title">Save your first <em>$1,000.</em><br>Then invest it.</h1>
+    <form class="cellform" id="signin" novalidate>
+      <div class="ref" aria-hidden="true">A1</div>
+      <p class="hp"><label>Company <input name="company" tabindex="-1" autocomplete="off"></label></p>
+      <input type="email" id="email" name="email" placeholder="you@email.com" autocomplete="email" inputmode="email" aria-label="Your email" required>
+      <button type="submit" id="go">Continue</button>
+    </form>
+    <p class="formnote" id="signin-note">Your email is your account. Free, no password.</p>
+    <div class="sent" id="sent"><h2>Check your inbox.</h2><p>We sent a sign-in link to <b id="sent-to"></b>. Open it on this device and you're in.</p><button type="button" id="sent-back">Use a different email</button></div>
+  </div>
+  <div class="foot"><span>© 2026 Snowball Society</span><span><a href="../privacy/">Privacy</a> · Not financial advice</span></div>
+</section>
+
+<!-- ================= APP ================= -->
+<section id="app">
+  <div class="bar"><div class="wrap">
+    <a href="../" aria-label="Snowball Society home"><svg class="wm" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="-12 -12 1317.00 504.75">
+  <g id="snowball">
+    <path fill="#FBF8EE" fill-rule="evenodd" d="M51.12 239.59 C50.71 239.54 49.19 239.38 47.75 239.23 C39.54 238.37 29.92 235.70 23.07 232.38 C2.04 222.20 -6.00 201.44 4.82 185.25 C11.50 175.26 21.69 169.78 34.41 169.33 C42.34 169.04 47.12 170.11 61.10 175.29 C71.44 179.13 75.43 179.98 81.62 179.66 C94.51 179.01 100.94 171.38 96.18 162.40 C95.09 160.34 93.24 158.55 87.50 153.97 C81.17 148.91 77.99 145.56 75.41 141.20 C66.88 126.77 75.25 109.11 95.50 98.77 C123.71 84.38 159.46 88.35 166.83 106.70 C169.31 112.89 166.12 121.32 159.67 125.59 C153.04 129.98 146.71 130.33 136.51 126.88 C127.03 123.68 118.46 125.33 115.73 130.88 C112.86 136.70 117.29 141.47 134.88 151.54 C143.94 156.73 149.76 158.21 155.37 156.74 C162.82 154.78 167.35 151.21 185.37 133.05 C209.24 108.99 217.87 103.05 229.62 102.58 C242.63 102.06 251.65 109.83 252.62 122.38 C253.11 128.66 255.19 131.54 259.65 132.14 C263.91 132.70 266.87 130.76 281.75 117.66 C287.21 112.86 295.40 107.71 300.48 105.89 C311.53 101.94 323.26 103.80 330.11 110.58 C338.00 118.39 340.25 127.18 338.61 143.72 C337.14 158.44 341.35 166.71 350.25 166.60 C356.14 166.52 359.50 163.77 368.79 151.41 C381.64 134.31 389.71 126.30 403.50 116.95 C441.50 91.19 482.53 92.59 501.82 120.31 C503.85 123.23 504.54 124.47 507.50 130.58 C511.12 138.05 517.77 139.36 523.77 133.81 C525.85 131.88 528.58 128.53 531.59 124.19 C541.64 109.76 551.20 102.91 561.78 102.56 C573.84 102.16 581.42 108.86 580.92 119.50 C580.68 124.70 579.02 128.81 572.83 139.57 C567.66 148.56 566.46 151.29 565.94 155.19 C564.77 163.86 570.72 168.94 578.59 165.99 C584.71 163.70 594.72 153.80 604.07 140.78 C613.75 127.30 618.35 122.88 626.24 119.48 C637.90 114.45 650.43 119.51 654.01 130.71 C655.50 135.35 655.90 141.70 654.99 146.12 C653.08 155.37 653.90 163.17 657.12 166.38 C665.02 174.29 678.95 164.24 683.26 147.52 C684.16 144.02 684.54 140.61 684.75 134.00 C685.09 123.67 686.19 119.30 689.88 113.74 C694.81 106.29 701.97 102.37 710.62 102.38 C715.23 102.39 716.63 102.68 719.93 104.32 C727.54 108.11 731.79 114.95 733.14 125.61 C733.99 132.37 735.61 134.73 739.42 134.74 C744.08 134.76 746.09 131.86 752.36 116.05 C759.82 97.22 766.12 83.21 771.99 72.38 C773.41 69.76 775.38 66.11 776.37 64.25 C777.35 62.39 779.22 59.17 780.52 57.09 C781.81 55.01 783.53 52.25 784.32 50.96 C794.73 34.13 804.92 21.38 816.00 11.34 C820.11 7.61 826.43 3.67 831.12 1.92 C838.62 -0.87 846.38 -0.59 852.00 2.68 C859.29 6.93 862.20 16.36 859.22 26.07 C855.59 37.93 847.19 49.89 824.35 75.75 C820.64 79.95 813.31 88.39 810.16 92.07 C801.94 101.71 798.61 108.55 800.55 111.85 C801.95 114.23 804.47 114.33 811.54 112.28 C827.11 107.76 840.06 108.49 851.75 114.53 C861.24 119.44 866.93 125.81 871.24 136.36 C873.77 142.58 875.36 144.44 879.22 145.74 C883.64 147.23 888.18 145.53 893.97 140.21 C929.22 107.85 970.21 93.50 998.88 103.50 C1013.30 108.53 1022.21 118.88 1024.02 132.70 C1024.39 135.50 1024.20 142.86 1023.64 147.62 C1022.06 161.04 1026.79 169.35 1035.62 168.68 C1039.57 168.38 1044.08 165.66 1047.11 161.75 C1049.73 158.37 1050.91 155.31 1053.23 145.92 C1056.26 133.62 1059.29 124.72 1065.70 109.25 C1069.90 99.09 1079.38 81.18 1085.82 71.25 C1091.47 62.52 1092.59 60.89 1096.55 55.62 C1121.74 22.12 1143.74 5.29 1160.65 6.59 C1175.09 7.70 1184.32 20.19 1181.50 34.80 C1178.06 52.63 1166.01 68.30 1134.27 96.23 C1105.55 121.49 1092.99 139.06 1093.00 153.96 C1093.01 170.09 1106.78 177.39 1124.47 170.64 C1138.06 165.45 1148.66 153.71 1154.73 137.12 C1155.92 133.89 1157.27 130.32 1159.45 124.62 C1172.98 89.40 1193.95 55.80 1214.77 35.96 C1229.41 22.01 1239.91 16.19 1249.75 16.57 C1268.83 17.29 1274.96 37.25 1263.51 61.38 C1256.81 75.52 1246.40 88.71 1225.75 109.25 C1209.44 125.46 1205.61 129.67 1200.89 136.50 C1193.89 146.64 1190.95 156.70 1192.88 164.00 C1195.67 174.57 1204.83 180.34 1218.88 180.35 C1226.60 180.36 1233.69 178.33 1247.88 172.06 C1259.51 166.92 1263.87 165.83 1271.83 166.07 C1285.09 166.46 1292.93 173.66 1292.85 185.38 C1292.74 201.09 1275.48 216.35 1244.96 227.71 C1219.37 237.24 1193.22 238.60 1178.38 231.18 C1172.45 228.22 1167.38 223.82 1162.76 217.63 C1159.01 212.62 1157.52 211.63 1153.75 211.64 C1150.94 211.65 1149.49 212.33 1144.88 215.80 C1129.45 227.38 1117.20 232.41 1103.12 232.92 C1090.23 233.40 1081.01 229.33 1070.10 218.35 C1063.97 212.18 1063.82 212.08 1060.87 212.31 C1058.89 212.47 1057.97 212.97 1053.65 216.25 C1042.33 224.84 1034.27 228.06 1024.00 228.10 C1010.90 228.14 1000.98 223.23 992.77 212.63 C987.69 206.07 985.49 204.61 980.25 204.32 C975.23 204.05 973.31 204.92 961.00 213.05 C946.78 222.43 935.51 226.63 921.42 227.76 C904.32 229.14 887.57 221.30 879.75 208.26 C874.55 199.58 869.82 196.19 863.50 196.58 C858.20 196.91 855.83 198.09 845.12 205.76 C838.01 210.85 832.75 214.28 827.82 217.04 C791.57 237.35 754.64 229.64 742.54 199.24 C741.22 195.93 740.35 193.17 738.90 187.79 C736.29 178.06 731.18 174.88 724.00 178.50 C721.33 179.85 718.60 182.83 713.33 190.19 C697.56 212.18 682.12 223.97 664.61 227.39 C647.13 230.81 630.44 222.85 621.47 206.81 C617.50 199.73 614.34 197.25 609.63 197.55 C607.06 197.72 605.11 198.83 601.00 202.45 C593.93 208.68 590.78 211.36 588.38 213.17 C567.80 228.67 547.43 231.36 531.35 220.71 C522.75 215.01 518.09 208.40 514.10 196.26 C511.62 188.71 509.51 186.76 504.15 187.05 C499.75 187.30 497.64 188.65 490.01 196.14 C483.91 202.12 478.71 206.76 474.84 209.66 C447.34 230.35 417.38 234.01 395.12 219.40 C391.68 217.13 390.00 215.58 385.97 210.92 C381.37 205.61 380.35 204.85 377.00 204.23 C373.50 203.59 370.86 204.75 365.60 209.24 C349.22 223.23 334.70 229.20 319.93 228.04 C302.14 226.65 289.84 216.05 286.95 199.62 C286.39 196.45 286.30 193.10 286.50 182.38 C286.63 175.32 285.94 172.90 283.01 170.16 C275.23 162.88 262.88 169.89 245.03 191.70 C228.38 212.06 221.36 218.29 210.50 222.32 C200.28 226.12 189.46 223.92 182.57 216.66 C178.43 212.30 176.94 205.90 178.27 198.18 C179.45 191.37 176.89 187.23 171.52 187.26 C167.61 187.27 166.16 188.22 150.44 201.04 C120.87 225.13 96.22 236.53 67.53 239.37 C64.10 239.71 53.45 239.85 51.12 239.59 Z M805.60 173.87 C814.02 171.69 821.11 166.79 824.81 160.60 C828.23 154.88 828.06 148.96 824.35 145.00 C816.49 136.59 795.61 143.34 788.76 156.50 C782.56 168.43 791.41 177.56 805.60 173.87 Z M438.75 168.61 C445.71 167.29 454.33 161.80 458.39 156.11 C468.60 141.81 454.77 130.43 436.53 138.12 C419.73 145.22 414.84 162.35 428.09 167.70 C431.23 168.97 435.11 169.30 438.75 168.61 Z M945.34 168.49 C951.80 167.59 960.06 163.06 966.47 156.88 C980.53 143.34 971.24 131.54 952.09 138.64 C942.05 142.35 933.81 150.13 932.03 157.55 C930.33 164.67 936.48 169.72 945.34 168.49 Z"/>
+  </g>
+  <g id="society">
+    <path fill="#FBF8EE" fill-rule="evenodd" d="M961.88 480.59 C961.46 480.54 960.08 480.38 958.80 480.23 C932.59 477.19 915.50 459.01 919.34 438.25 C923.13 417.73 941.82 402.97 967.20 400.47 C974.11 399.79 983.83 400.65 1002.50 403.61 C1026.33 407.37 1045.81 400.97 1060.69 384.48 C1071.64 372.34 1075.65 363.90 1072.18 360.31 C1070.18 358.23 1067.97 358.58 1060.35 362.21 C1047.77 368.18 1037.44 368.83 1027.41 364.29 C1022.95 362.26 1019.76 359.51 1015.49 354.01 C1007.94 344.30 1000.07 344.21 986.50 353.71 C973.21 363.01 967.25 366.74 959.88 370.38 C941.93 379.23 924.79 379.43 912.07 370.93 C909.44 369.18 905.36 365.07 902.32 361.11 C897.94 355.42 894.53 353.25 890.00 353.25 C886.51 353.25 884.75 354.07 876.75 359.39 C850.05 377.13 829.53 384.07 811.25 381.51 C799.59 379.89 791.83 375.92 782.38 366.74 C776.75 361.29 774.41 359.86 770.60 359.57 C765.83 359.20 761.98 361.01 752.50 368.07 C734.06 381.81 714.85 384.84 698.38 376.62 C693.54 374.20 688.43 369.84 683.80 364.16 C676.90 355.72 671.04 354.85 662.25 360.97 C636.53 378.87 614.45 387.75 595.64 387.75 C578.63 387.75 563.06 379.59 554.35 366.10 C552.77 363.65 551.79 361.73 549.24 356.07 C546.98 351.05 545.55 348.79 543.48 346.91 C536.89 340.96 528.56 342.37 518.75 351.12 C506.56 361.99 501.68 365.95 494.92 370.47 C483.35 378.20 472.92 382.53 460.75 384.67 C456.66 385.38 446.72 385.31 442.62 384.54 C429.18 381.99 417.58 374.10 411.14 363.09 C407.25 356.46 405.17 354.44 401.12 353.38 C396.16 352.09 391.79 353.97 384.25 360.61 C367.03 375.79 354.33 383.97 337.38 390.80 C311.41 401.27 281.06 401.28 262.94 390.82 C250.69 383.76 244.12 371.89 246.12 360.44 C248.57 346.38 261.36 335.82 277.38 334.64 C282.96 334.23 289.94 335.50 301.19 338.97 C311.13 342.04 315.26 342.78 319.49 342.26 C329.52 341.05 334.75 335.43 332.40 328.41 C331.23 324.96 329.68 323.27 323.00 318.26 C318.60 314.96 314.91 311.47 312.80 308.62 C300.64 292.24 313.06 271.24 340.38 262.03 C362.26 254.65 385.46 255.43 396.77 263.93 C404.63 269.84 406.16 278.74 400.52 285.83 C395.10 292.65 385.42 295.18 375.38 292.40 C368.35 290.46 367.58 290.29 364.74 290.12 C351.17 289.32 345.49 298.48 354.79 306.16 C359.86 310.36 372.26 317.59 377.62 319.49 C389.82 323.79 401.46 319.57 412.69 306.75 C417.11 301.70 424.70 294.20 429.00 290.60 C449.40 273.56 476.10 264.61 496.48 268.00 C513.91 270.89 526.19 279.10 534.10 293.13 C538.52 300.97 540.51 302.93 545.30 304.16 C550.53 305.50 555.07 303.43 566.00 294.75 C578.65 284.70 588.95 278.38 600.38 273.68 C625.56 263.30 648.00 266.16 655.34 280.68 C659.55 289.01 654.11 300.58 644.04 304.73 C637.76 307.32 633.11 307.39 625.62 305.00 C621.32 303.63 619.14 303.32 616.31 303.68 C603.28 305.34 593.16 316.76 595.75 326.89 C599.60 341.92 627.05 340.99 656.20 324.85 C667.60 318.54 675.24 311.75 679.94 303.75 C689.30 287.83 699.48 280.51 711.50 281.08 C724.54 281.69 730.79 292.47 725.87 305.89 C723.52 312.30 722.95 314.30 722.81 316.77 C722.19 328.08 732.19 333.41 744.63 328.39 C752.97 325.03 758.45 319.54 762.38 310.62 C767.65 298.66 773.61 290.12 781.46 283.27 C802.89 264.57 828.12 258.70 846.88 268.06 C856.03 272.63 861.39 282.46 859.61 291.41 C856.70 306.03 844.64 317.43 822.75 326.25 C816.46 328.79 815.27 329.74 815.05 332.38 C814.42 339.98 831.47 341.53 850.25 335.59 C865.81 330.67 878.07 323.74 890.22 312.99 C898.37 305.78 900.73 297.45 895.41 294.69 C894.51 294.23 893.77 294.14 889.75 293.98 C883.51 293.75 881.31 293.04 878.48 290.34 C871.22 283.41 875.02 271.06 886.09 265.64 C891.58 262.95 893.79 262.52 903.50 262.26 C910.97 262.06 912.11 261.84 916.12 259.81 C920.34 257.69 924.18 253.63 928.14 247.12 C935.65 234.81 945.37 228.67 955.71 229.73 C960.05 230.18 962.37 231.19 965.23 233.89 C969.35 237.78 970.27 242.72 968.16 249.58 C966.38 255.36 967.27 258.19 971.23 259.35 C973.06 259.89 974.07 259.86 979.49 259.10 C984.50 258.40 987.10 258.47 990.62 259.37 C997.70 261.19 1002.04 267.62 1000.57 274.11 C997.77 286.41 985.32 293.64 967.70 293.17 C959.46 292.95 956.23 293.42 951.82 295.50 C938.37 301.86 932.61 317.03 940.65 324.92 C951.31 335.39 981.09 326.06 1004.41 304.96 C1008.21 301.52 1009.45 299.99 1012.33 295.20 C1023.00 277.43 1036.16 265.90 1048.55 263.47 C1050.87 263.01 1057.71 263.07 1059.93 263.57 C1065.77 264.87 1070.66 269.37 1072.02 274.69 C1073.71 281.32 1071.44 286.90 1062.45 298.16 C1057.77 304.03 1056.39 307.22 1056.54 311.80 C1056.93 323.56 1071.92 324.40 1087.62 313.55 C1096.59 307.36 1103.63 301.07 1114.46 289.62 C1128.19 275.09 1132.00 271.98 1140.39 268.38 C1146.71 265.67 1154.60 264.97 1159.67 266.67 C1172.22 270.87 1176.51 284.26 1169.76 298.12 C1167.08 303.62 1162.84 310.03 1158.50 315.13 C1157.33 316.50 1155.54 318.64 1154.52 319.88 C1153.49 321.11 1151.74 323.14 1150.62 324.38 C1139.24 336.96 1126.14 355.28 1116.13 372.62 C1114.78 374.96 1112.91 378.11 1111.98 379.62 C1111.05 381.14 1108.97 384.62 1107.36 387.38 C1105.75 390.12 1103.50 393.78 1102.37 395.50 C1101.24 397.22 1099.46 399.92 1098.43 401.50 C1087.61 417.99 1072.44 434.95 1059.62 444.88 C1030.32 467.57 996.63 480.87 968.88 480.71 C965.44 480.69 962.29 480.64 961.88 480.59 Z M468.75 330.02 C479.76 327.58 490.18 317.44 490.10 309.25 C490.03 301.17 481.93 296.65 472.14 299.22 C457.48 303.07 448.19 316.70 454.03 325.79 C456.50 329.64 462.58 331.39 468.75 330.02 Z M809.71 309.61 C821.73 305.53 829.56 297.04 826.56 291.34 C822.59 283.80 807.05 290.22 801.63 301.62 C798.02 309.23 801.29 312.46 809.71 309.61 Z M723.50 267.09 C709.55 264.29 704.52 252.94 711.80 240.65 C717.69 230.70 733.46 226.51 742.56 232.48 C754.67 240.41 751.17 257.31 735.88 264.78 C732.05 266.64 726.47 267.69 723.50 267.09 Z"/>
+  </g>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo1NWMzNTdkYi0zOTgxLTQ0OTUtODVjYS0zZjY3ZDNiYjZlZmQAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaIIBsmEzDMYn+Yl8YlAVamQAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpiMmJkZGE2Yy05MGVjLTQ2NDEtYjUxYi01NGY1ODJiODJjNDVscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNo9wHNGeoCSR/e27hJgU4SVAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgghUTOjUxHPTUXNCaCxY52l5nekvOFp8r7b8Lhnc6bumGkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaJNUiay+bz8g1WC14ltKYaQAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYICWSsonAtES5VS7rVqsIlEv5kUwHGIWn+hO1MmCfD/3KZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GTCfZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjU1YzM1N2RiLTM5ODEtNDQ5NS04NWNhLTNmNjdkM2JiNmVmZC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjFjYmQ5NjY0LTM3N2EtNDg1YS1hOTY0LTE0MzEzZGUwZGMzNXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCFRM6NTEc9NRc0JoLFjnaXmd6S84WnyvtvwuGdzpu6YaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg5w5BQtrJR8tPljRQq5NZhOJRgmWsqPf0ogLGLey8kx2iY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggBrSFT7O3Bz0ckU1sfcb47Yn/G+32iWwmKCi7BlbRdjx0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQHFHDL88ahr/VpwF71CwTgVXO00na0S8XbkIYgwJLNxt4PX+xpuiuuIB840WUrXR0MZCYzLsAqpEFQnk3B0vfXM=</c2pa:manifest></metadata></svg></a>
+    <nav class="tabs" role="tablist">
+      <button class="tab" role="tab" data-p="home">Overview</button>
+      <button class="tab" role="tab" data-p="log">Monthly log</button>
+      <button class="tab" role="tab" data-p="steps">5 steps</button>
+      <button class="tab" role="tab" data-p="plan">Plan</button>
+      <button class="tab" role="tab" data-p="account">Account</button>
+    </nav>
+    <button class="me" id="me" title="Your account"><i id="me-i">S</i><span id="me-e"></span></button>
+  </div></div>
+  <div class="fx" aria-live="polite"><div class="wrap"><div class="ref" id="fx-ref">A1</div><div class="f">fx</div><div class="t" id="fx-t"></div></div></div>
+
+  <div class="wrap">
+  <!-- OVERVIEW -->
+  <section class="page" id="p-home">
+    <div class="lbl reveal">Saved toward your first $1,000</div>
+    <div class="big reveal" id="h-big" data-cell="B1" data-help="Everything you've saved so far: your starting amount plus every month in your log.">$0<small>/ $1,000</small></div>
+    <div class="cells10 reveal" id="h-cells" data-cell="C1:L1" data-help="Ten cells, $100 each. Every $100 you save fills one."></div>
+    <p class="goalnote reveal" id="h-note"></p>
+    <form class="quick big-quick reveal" id="quick" data-cell="Log" data-help="Type what you saved this month and press Add. It goes into your Monthly log.">
+      <b id="q-month">Dec</b><input id="q-amt" inputmode="decimal" placeholder="What did you save this month?" aria-label="Amount saved this month"><button type="submit">Add</button>
+    </form>
+    <p class="formnote reveal" id="n-line"></p>
+  </section>
+
+  <!-- LOG -->
+  <section class="page" id="p-log" hidden>
+    <div class="ph"><div><div class="lbl">Sheet 2</div><h1>Monthly log</h1><p>One row a month: what you saved. Column C adds it up for you.</p></div><span class="status" id="st-log"><i></i><span></span></span></div>
+    <div class="sheet">
+      <table class="grid"><thead><tr><th></th><th>A · Month</th><th style="text-align:right">B · Saved</th><th style="text-align:right">C · Total</th><th style="width:48px"></th></tr></thead><tbody id="log-body"></tbody></table>
+      <div class="rowbtns"><button class="btn lime" id="addrow">+ Add a month</button><button class="btn ghost" id="csv">Copy as CSV</button></div>
+    </div>
+  </section>
+
+  <!-- STEPS -->
+  <section class="page" id="p-steps" hidden>
+    <div class="ph"><div><div class="lbl">Sheet 3</div><h1>The 5 steps</h1><p>None of these is exciting. That's the point. Tick each one when it's done.</p></div><div class="big" style="font-size:72px;margin:0" id="st-pct">0%</div></div>
+    <div class="sheet">
+      <table class="grid"><thead><tr><th></th><th style="width:64px;text-align:center">A · Done</th><th>B · Step</th><th class="why">C · Why</th></tr></thead><tbody id="steps-body"></tbody></table>
+    </div>
+  </section>
+
+  <!-- PLAN -->
+  <section class="page" id="p-plan" hidden>
+    <div class="ph"><div><div class="lbl">Sheet 4</div><h1>Your plan</h1><p>Type your numbers in column B. Column C explains each one. Rough guesses are fine.</p></div></div>
+    <div class="sheet">
+      <div class="title"><h2>Your numbers</h2><span>Green cells are yours to edit</span></div>
+      <table class="grid"><thead><tr><th></th><th>A · What</th><th style="text-align:right;width:200px">B · Yours</th><th class="why">C · What it means</th></tr></thead><tbody id="plan-body"></tbody></table>
+    </div>
+
+    <div class="sheet">
+      <div class="title"><h2>When you reach $1,000, it goes here</h2><span>In this order</span></div>
+      <div style="padding:16px 14px 6px"><div class="split" aria-hidden="true"><div id="s-debt" style="background:var(--red)"></div><div id="s-buf" style="background:var(--text)"></div><div id="s-fund" style="background:var(--lime)"></div></div></div>
+      <table class="grid"><thead><tr><th></th><th>A · Where</th><th style="text-align:right;width:200px">B · Amount</th><th class="why">C · Why this order</th></tr></thead><tbody>
+        <tr><td class="n">1</td><td class="name"><div class="c">Card debt<small class="m">Paid first. Card interest beats any investment.</small></div></td><td class="num"><div class="c red" id="v-debt"></div></td><td class="why"><div class="c">Paid first. Card interest grows faster than any investment.</div></td></tr>
+        <tr><td class="n">2</td><td class="name"><div class="c">Safety buffer<small class="m">Kept in savings for surprises.</small></div></td><td class="num"><div class="c" id="v-buf"></div></td><td class="why"><div class="c">Kept in savings, so a surprise bill never makes you sell.</div></td></tr>
+        <tr><td class="n">3</td><td class="name"><div class="c">Index fund<small class="m">What's left goes to work.</small></div></td><td class="num"><div class="c lime" id="v-fund"></div></td><td class="why"><div class="c">What's left goes to work in one broad, low-fee fund.</div></td></tr>
+      </tbody></table>
+      <p class="goalnote" style="padding:0 16px 18px;margin-top:14px" id="split-note"></p>
+    </div>
+
+    <div class="sheet" style="padding:22px 20px">
+      <div class="lbl" id="g-title">Then, in 30 years</div>
+      <div class="growbig" id="g-end">$0</div>
+      <p class="goalnote" id="g-note"></p>
+      <svg class="chart" viewBox="0 0 600 200" preserveAspectRatio="none" aria-hidden="true"><path id="c-area" fill="rgba(200,245,138,.08)"/><path id="c-put" fill="none" stroke="#5C6372" stroke-width="1.5" vector-effect="non-scaling-stroke"/><path id="c-end" fill="none" stroke="#C8F58A" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>
+      <p class="formnote">An example with an assumed yearly growth, not a promise. Real years go up and down.</p>
+    </div>
+  </section>
+
+  <!-- ACCOUNT -->
+  <section class="page" id="p-account" hidden>
+    <div class="ph"><div><div class="lbl">Sheet 5</div><h1>Your account</h1><p>Your email is your account. Sign in with it anytime and your numbers are here.</p></div></div>
+    <div class="sheet">
+      <table class="grid"><thead><tr><th></th><th>A · Setting</th><th>B · Value</th><th style="width:220px"></th></tr></thead><tbody>
+        <tr><td class="n">1</td><td class="name"><div class="c">Email<small>Your login. No password.</small></div></td><td><div class="c" id="a-email" style="font-weight:700"></div></td><td><div class="c" style="text-align:right"><button class="btn ghost" id="a-out">Sign out</button></div></td></tr>
+        <tr><td class="n">2</td><td class="name"><div class="c">Where it's saved</div></td><td><div class="c"><span class="status" id="a-where"><i></i><span></span></span><small id="a-where-sub" style="display:block;color:var(--dim);font-size:12.5px;margin-top:2px"></small></div></td><td></td></tr>
+        <tr><td class="n">3</td><td class="name"><div class="c">Last saved</div></td><td><div class="c" id="a-last">—</div></td><td></td></tr>
+        <tr><td class="n">4</td><td class="name"><div class="c">Your data<small>Everything you typed, in one file.</small></div></td><td><div class="c" style="color:var(--muted)">Download a copy anytime.</div></td><td><div class="c" style="text-align:right"><button class="btn" id="a-dl">Download</button></div></td></tr>
+        <tr><td class="n">5</td><td class="name"><div class="c">Delete<small>Clears your numbers for good.</small></div></td><td><div class="c" style="color:var(--muted)">Starts you over from $0.</div></td><td><div class="c" style="text-align:right"><button class="btn ghost danger" id="a-del">Delete my data</button></div></td></tr>
+      </tbody></table>
+    </div>
+  </section>
+
+  <div class="legal"><span>Education, not financial advice. <a href="../privacy/">Privacy</a></span><span>Boring is the flex. · snowballsociety.com</span></div>
+  </div>
+</section>
+<div class="toast" id="toast"></div>
+
+<!-- Real accounts (sync on any device): uncomment once the Supabase project exists. See HOW-TO-SHIP.md.
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>window.SB_CONFIG={url:"https://YOUR-PROJECT.supabase.co",key:"YOUR-ANON-KEY"}</script>
+-->
+<script>
+/* Accounts: set window.SB_CONFIG = {url:"https://xxxx.supabase.co", key:"public-anon-key"} (sb-config.js)
+   to turn on real accounts (magic-link email sign-in, numbers synced to any device).
+   Without it, the email still works as the account on this device and is sent to our list (Netlify Forms). */
+(function(){
+  var CFG=window.SB_CONFIG&&window.SB_CONFIG.url?window.SB_CONFIG:null, sb=null, user=null;
+  var $=function(id){return document.getElementById(id)};
+  var money=function(n){var s=Math.round(Math.abs(n)).toLocaleString("en-US");return (n<0?"-$":"$")+s};
+  var num=function(v){var n=parseFloat(String(v).replace(/[^0-9.\-]/g,""));return isFinite(n)&&n>=0?n:0};
+  function fv(rY,months,pmt,pv){var r=rY/12;if(r===0)return pv+pmt*months;var g=Math.pow(1+r,months);return pv*g+pmt*(g-1)/r}
+  function monthLabel(off){var d=new Date();d.setMonth(d.getMonth()+(off||0));return d.toLocaleString("en-US",{month:"short",year:"numeric"})}
+  function toast(t){var el=$("toast");el.textContent=t;el.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(function(){el.classList.remove("on")},1800)}
+
+  var D={start:0,monthly:100,expenses:1300,debt:0,buffer:1,rate:7,years:30,done:{},log:[],updated:null};
+  var S=null, EMAIL=null;
+  var SESSION="sb1k-session", DATA=function(e){return "sb1k-data:"+e.toLowerCase()};
+  function fresh(){return JSON.parse(JSON.stringify(D))}
+  function merge(o){var s=fresh();if(o)for(var k in o)s[k]=o[k];return s}
+
+  // ---------- storage ----------
+  var saveT=null;
+  function save(){
+    S.updated=new Date().toISOString();
+    try{localStorage.setItem(DATA(EMAIL),JSON.stringify(S))}catch(e){}
+    if(sb&&user){clearTimeout(saveT);saveT=setTimeout(function(){
+      sb.from("trackers").upsert({user_id:user.id,email:EMAIL,data:S,updated_at:S.updated}).then(function(r){if(r.error)console.warn(r.error)});
+    },600)}
+    lastSaved();
+  }
+  function loadLocal(e){try{return merge(JSON.parse(localStorage.getItem(DATA(e))||"null"))}catch(_){return fresh()}}
+  function listEmail(email){
+    var body="form-name=tracker-signup&email="+encodeURIComponent(email)+"&company=";
+    return fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:body}).then(function(r){return r.ok}).catch(function(){return false});
+  }
+
+  // ---------- sign in ----------
+  function enter(email,data){
+    EMAIL=email; S=data||loadLocal(email);
+    try{localStorage.setItem(SESSION,email)}catch(e){}
+    document.body.classList.add("in");
+    $("me-i").textContent=email.charAt(0).toUpperCase();$("me-e").textContent=email;$("a-email").textContent=email;
+    var where=sb?"Saved to your account":"Saved in this browser";
+    $("a-where").querySelector("span").textContent=where;$("st-log").querySelector("span").textContent=where;
+    $("a-where-sub").textContent=sb?"Sign in on any device with this email to see it.":"Sign in here with the same email to pick up where you left off.";
+    boot();
+  }
+  if(CFG){$("signin-note").textContent="Your email is your account. Sign in on any device. Free, no password."}
+  $("signin").addEventListener("submit",function(ev){
+    ev.preventDefault();
+    var f=ev.target, em=$("email").value.trim().toLowerCase(), note=$("signin-note");
+    if(f.company.value)return;
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){note.textContent="That email doesn't look right.";note.classList.add("err");return}
+    note.classList.remove("err");var b=$("go");b.disabled=true;b.textContent="…";
+    listEmail(em);
+    if(sb){
+      sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+location.pathname}}).then(function(r){
+        b.disabled=false;b.textContent="Continue";
+        if(r.error){note.textContent="We couldn't send the link. Try again in a minute.";note.classList.add("err");return}
+        $("sent-to").textContent=em;f.style.display="none";note.style.display="none";$("sent").style.display="block";
+      });
+    } else { setTimeout(function(){b.disabled=false;b.textContent="Continue";enter(em)},250) }
+  });
+  $("sent-back").addEventListener("click",function(){$("sent").style.display="none";$("signin").style.display="";$("signin-note").style.display=""});
+  function signOut(){try{localStorage.removeItem(SESSION)}catch(e){}if(sb)sb.auth.signOut();location.hash="";location.reload()}
+  $("a-out").addEventListener("click",signOut);
+  $("me").addEventListener("click",function(){go("account")});
+
+  // ---------- app ----------
+  var booted=false, tabs=[].slice.call(document.querySelectorAll(".tab"));
+  var PAGEHELP={home:["A1","Your overview. The big number is everything you've saved so far."],log:["Sheet 2","Add one row a month with what you saved. Tap a cell to edit it."],steps:["Sheet 3","Tick a step in column A when you've done it."],plan:["Sheet 4","Edit the green cells in column B. Everything else updates by itself."],account:["Sheet 5","Your email is your account. Download or delete your data anytime."]};
+  function fx(ref,t){$("fx-ref").textContent=ref;$("fx-t").innerHTML=t}
+  var cur="home";
+  function go(p){if(!$("p-"+p))p="home";cur=p;tabs.forEach(function(t){var on=t.dataset.p===p;t.setAttribute("aria-selected",on);$("p-"+t.dataset.p).hidden=!on});
+    var h=PAGEHELP[p];fx(h[0],h[1]);try{history.replaceState(null,"","#"+p)}catch(e){}
+    reveal();window.scrollTo(0,0)}
+  tabs.forEach(function(t){t.addEventListener("click",function(){go(t.dataset.p)})});
+  document.addEventListener("click",function(e){var g=e.target.closest("[data-go]");if(g)go(g.dataset.go)});
+  // formula bar follows the cell you point at or edit
+  function helpOf(el){var c=el&&el.closest&&el.closest("[data-help]");return c}
+  document.addEventListener("mouseover",function(e){var c=helpOf(e.target);if(c)fx(c.dataset.cell,c.dataset.help)});
+  document.addEventListener("focusin",function(e){var c=helpOf(e.target);if(c)fx(c.dataset.cell,c.dataset.help)});
+  function reveal(){var els=document.querySelectorAll("#p-"+cur+" .reveal");[].forEach.call(els,function(el,i){setTimeout(function(){el.classList.add("on")},60*i)})}
+
+  function total(){var t=S.start;S.log.forEach(function(r){t+=num(r.add)});return t}
+  var shown=0;
+  function countTo(el,to){var from=shown,t0=performance.now(),d=700;shown=to;
+    (function f(now){var k=Math.min(1,(now-t0)/d),e=1-Math.pow(1-k,3);el.firstChild.nodeValue=money(from+(to-from)*e);if(k<1)requestAnimationFrame(f)})(t0)}
+
+  function renderHome(){
+    var have=total(), left=Math.max(0,1000-have), m=S.monthly||0;
+    countTo($("h-big"),have);
+    var cells="";for(var i=0;i<10;i++){var fill=Math.max(0,Math.min(1,(have-i*100)/100));cells+='<div><b style="width:'+(fill*100)+'%"></b><span>$'+((i+1)*100).toLocaleString("en-US")+'</span></div>'}
+    $("h-cells").innerHTML=cells;
+    var note="";
+    if(left<=0)note="<b>You made it.</b> Your first $1,000 is saved. The Plan tab shows where it goes.";
+    else if(m>0){var k=Math.ceil(left/m),d=new Date();d.setMonth(d.getMonth()+k);
+      note="<b>"+money(left)+" to go.</b> At "+money(m)+" a month, you're there by <b>"+d.toLocaleString("en-US",{month:"long",year:"numeric"})+"</b>.";}
+    else note="Set how much you save each month on the Plan tab.";
+    $("h-note").innerHTML=note;
+    $("q-month").textContent=new Date().toLocaleString("en-US",{month:"short"});
+    var nx=null;STEPS.some(function(g,i){return g[1].some(function(it,j){if(!S.done[i+"-"+j]){nx={t:it[0],g:i};return true}})});
+    $("n-line").innerHTML=nx?"Next step: "+nx.t+". <a data-go=\"steps\">See all 5 steps</a>":"All 5 steps done. Now keep going and don't touch it.";
+  }
+  $("quick").addEventListener("submit",function(e){e.preventDefault();var v=num($("q-amt").value);if(!v)return;
+    var lab=monthLabel(0),row=null;S.log.forEach(function(r){if(r.m===lab)row=r});
+    if(row)row.add=num(row.add)+v;else S.log.push({m:lab,add:v});
+    $("q-amt").value="";save();renderHome();renderLog();toast("Added "+money(v))});
+
+  function renderLog(){
+    var t=S.start,rows="";
+    if(S.start)rows+='<tr><td class="n">0</td><td><div class="c" style="color:var(--muted)">Saved before starting</div></td><td class="num"><div class="c">'+money(S.start)+'</div></td><td class="num"><div class="c lime">'+money(t)+'</div></td><td></td></tr>';
+    S.log.forEach(function(r,i){if(r.add!=="")t+=num(r.add);
+      rows+='<tr><td class="n">'+(i+1)+'</td><td class="edit left" data-cell="A'+(i+1)+'" data-help="The month. Type any label you like."><input data-i="'+i+'" data-f="m" value="'+(r.m||"")+'" placeholder="'+monthLabel(i)+'" aria-label="Month '+(i+1)+'"></td>'+
+        '<td class="edit" data-cell="B'+(i+1)+'" data-help="What you saved this month. Only this month, not the total."><input data-i="'+i+'" data-f="add" inputmode="decimal" value="'+(r.add===""?"":Number(r.add).toLocaleString("en-US"))+'" placeholder="$0" aria-label="Saved in month '+(i+1)+'"></td>'+
+        '<td class="num" data-cell="C'+(i+1)+'" data-help="Running total: everything saved up to this month."><div class="c lime">'+(r.add===""?"":money(t))+'</div></td>'+
+        '<td><button class="x" data-del="'+i+'" aria-label="Delete row '+(i+1)+'">×</button></td></tr>'});
+    $("log-body").innerHTML=rows||'<tr><td class="n">1</td><td colspan="4"><div class="c" style="color:var(--muted)">No months yet. Add your first one.</div></td></tr>';
+    [].forEach.call(document.querySelectorAll("#log-body input"),function(el){el.addEventListener("change",function(){var r=S.log[+el.dataset.i];r[el.dataset.f]=el.dataset.f==="m"?el.value:(el.value===""?"":num(el.value));save();renderLog();renderHome()})});
+    [].forEach.call(document.querySelectorAll("#log-body [data-del]"),function(b){b.addEventListener("click",function(){S.log.splice(+b.dataset.del,1);save();renderLog();renderHome()})});
+  }
+  $("addrow").addEventListener("click",function(){S.log.push({m:monthLabel(S.log.length?S.log.length:0),add:""});save();renderLog();var ins=document.querySelectorAll('#log-body input[data-f="add"]');if(ins.length)ins[ins.length-1].focus()});
+  $("csv").addEventListener("click",function(){var t="Month,Saved\n"+S.log.map(function(r,i){return [(r.m||monthLabel(i)),r.add].join(",")}).join("\n");
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){toast("Copied")},function(){toast("Copy isn't allowed here")});else toast("Copy isn't allowed here")});
+
+  var STEPS=[["Save your first $1,000",[["Pick a monthly amount you can keep","Small and steady beats big and skipped."],["Set an automatic transfer on payday","Into a separate savings account, before you can spend it."],["Cut one money leak","An unused subscription, food delivery, small impulse buys."]]],["Safety first",[["Pay off card debt","Card interest grows faster than most investments."],["Keep a safety buffer","Your buffer goal in months, kept in savings for surprises."]]],["Open a brokerage account",[["Pick a big, boring broker","A large, well-known one with low fees. Not a hype app."],["Move the money in","Only what's left after debt and buffer."]]],["Buy one index fund",[["Choose S&P 500, total market or global","One fund that holds hundreds of companies at once."],["Check the fee is low","Look for a yearly fee (TER) of 0.2% or less."],["Buy it, then set a monthly buy","Most brokers can buy the fund for you every month."]]],["Don't touch it",[["Move the app off your home screen","Checking every day makes you want to sell."],["Keep buying when it drops","Drops are normal. You're buying at a lower price."]]]];
+  function renderSteps(){
+    var rows="",n=0,d=0,tot=0;
+    STEPS.forEach(function(g,i){rows+='<tr class="group"><td class="n"></td><td colspan="3"><div class="c"><em>'+(i+1)+'</em>'+g[0]+'</div></td></tr>';
+      g[1].forEach(function(it,j){var k=i+"-"+j,on=!!S.done[k];n++;tot++;if(on)d++;
+        rows+='<tr class="'+(on?"done":"")+'"><td class="n">'+n+'</td><td data-cell="A'+n+'" data-help="Tick it when it\'s done."><button class="chk" data-k="'+k+'" aria-pressed="'+on+'" aria-label="Done: '+it[0]+'"></button></td><td class="name"><div class="c">'+it[0]+'<small class="m">'+it[1]+'</small></div></td><td class="why"><div class="c">'+it[1]+'</div></td></tr>'})});
+    $("steps-body").innerHTML=rows;$("st-pct").textContent=Math.round(d/tot*100)+"%";
+    [].forEach.call(document.querySelectorAll("#steps-body .chk"),function(b){b.addEventListener("click",function(){S.done[b.dataset.k]=!S.done[b.dataset.k];save();renderSteps();renderHome()})});
+  }
+
+  var PLAN=[["start","Saved before starting","$","","What you already have put aside for this. $0 is a perfectly good start."],
+    ["monthly","You save each month","$","/ mo","An amount you can keep doing every month. Small and steady wins."],
+    ["expenses","Monthly expenses","$","","What a normal month costs you: rent, food, bills, transport."],
+    ["debt","Credit card debt","$","","What you owe on credit cards today. Put 0 if none."],
+    ["buffer","Safety buffer goal","","months","Months of expenses to keep for emergencies. 1 is a start, 3 to 6 is the goal."],
+    ["rate","Yearly growth (example)","","%","Only for the example at the bottom. We use 7%. Real years go up and down."],
+    ["years","Years you leave it invested","","years","After $1,000, how long you leave it without selling."]];
+  function renderPlan(){
+    var rows="";PLAN.forEach(function(p,i){var v=S[p[0]];
+      rows+='<tr><td class="n">'+(i+1)+'</td><td class="name"><div class="c">'+p[1]+'<small class="m">'+p[4]+'</small></div></td><td class="edit'+(p[3]?" has-suf":"")+'" data-cell="B'+(i+1)+'" data-help="<b>'+p[1]+'.</b> '+p[4]+'">'+(p[2]?'<span class="pre">'+p[2]+'</span>':'')+'<input id="in-'+p[0]+'" inputmode="decimal" value="'+Number(v).toLocaleString("en-US")+'" aria-label="'+p[1]+'">'+(p[3]?'<span class="suf">'+p[3]+'</span>':'')+'</td><td class="why"><div class="c">'+p[4]+'</div></td></tr>'});
+    $("plan-body").innerHTML=rows;
+    PLAN.forEach(function(p){var el=$("in-"+p[0]);
+      el.addEventListener("input",function(){S[p[0]]=num(el.value);if(p[0]==="years")S.years=Math.max(1,Math.min(60,S.years));calc();renderHome();save()});
+      el.addEventListener("blur",function(){el.value=Number(S[p[0]]).toLocaleString("en-US")});
+      el.closest("td").addEventListener("click",function(){el.focus()})});
+  }
+  function path(arr,max){return arr.map(function(v,i){return (i?"L":"M")+(i/(arr.length-1)*600).toFixed(1)+","+(196-v/max*190).toFixed(1)}).join(" ")}
+  function calc(){
+    var start=1000,toDebt=Math.min(start,S.debt),toBuf=Math.min(start-toDebt,Math.max(0,S.buffer*S.expenses)),toFund=start-toDebt-toBuf;
+    $("s-debt").style.flexGrow=toDebt;$("s-buf").style.flexGrow=toBuf;$("s-fund").style.flexGrow=toFund;
+    $("v-debt").textContent=money(toDebt);$("v-buf").textContent=money(toBuf);$("v-fund").textContent=money(toFund);
+    var need=S.buffer*S.expenses;
+    $("split-note").innerHTML= S.debt>toDebt?"Card debt still left after this: <b>"+money(S.debt-toDebt)+"</b>. Keep paying it off before investing."
+      : toBuf<need?"Your whole $1,000 becomes your safety net. Your buffer goal needs <b>"+money(need-toBuf)+"</b> more, so keep saving before investing."
+      : toFund>0?"<b>"+money(toFund)+"</b> goes to work in one broad index fund. The 5 steps show how.":"All of it stays safe for now. That's the right call.";
+    var r=S.rate/100,Y=Math.max(1,S.years),m=S.monthly,ends=[],puts=[];
+    for(var y=0;y<=Y;y++){ends.push(fv(r,y*12,m,toFund));puts.push(toFund+m*12*y)}
+    var end=ends[Y],put=puts[Y],mx=Math.max(end,put,1);
+    $("g-title").textContent="Then, keep saving "+money(m)+" a month for "+Y+(Y===1?" year":" years");
+    $("g-end").textContent=money(end);
+    $("g-note").innerHTML="You'd put in <b>"+money(put)+"</b>. Growth could add <b style=\"color:var(--lime)\">"+money(end-put)+"</b>, at "+S.rate+"% a year.";
+    $("c-end").setAttribute("d",path(ends,mx));$("c-put").setAttribute("d",path(puts,mx));$("c-area").setAttribute("d",path(ends,mx)+" L600,200 L0,200 Z");
+  }
+  function lastSaved(){$("a-last").textContent=S&&S.updated?new Date(S.updated).toLocaleString("en-US",{dateStyle:"medium",timeStyle:"short"}):"—"}
+  $("a-dl").addEventListener("click",function(){
+    var blob=new Blob([JSON.stringify({email:EMAIL,exported:new Date().toISOString(),tracker:S},null,2)],{type:"application/json"});
+    var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="snowball-first-1000.json";document.body.appendChild(a);a.click();a.remove();toast("Downloaded")});
+  var armed=false;$("a-del").addEventListener("click",function(){var b=this;
+    if(!armed){armed=true;b.textContent="Tap again to delete";setTimeout(function(){armed=false;b.textContent="Delete my data"},3000);return}
+    S=fresh();try{localStorage.removeItem(DATA(EMAIL))}catch(e){}if(sb&&user)sb.from("trackers").delete().eq("user_id",user.id);
+    save();shown=0;renderAll();b.textContent="Delete my data";armed=false;toast("Deleted. Fresh start.")});
+
+  function renderAll(){renderPlan();calc();renderLog();renderSteps();renderHome();lastSaved()}
+  function boot(){if(!booted){booted=true}renderAll();go(location.hash.slice(1)||"home")}
+
+  // ---------- start ----------
+  function startLocal(){var e=null;try{e=localStorage.getItem(SESSION)}catch(_){}if(e)enter(e)}
+  if(CFG&&window.supabase){
+    sb=window.supabase.createClient(CFG.url,CFG.key);
+    sb.auth.getSession().then(function(r){var s=r.data&&r.data.session;if(s){user=s.user;pull()}});
+    sb.auth.onAuthStateChange(function(ev,s){if(s&&!user){user=s.user;pull()}});
+  } else startLocal();
+  function pull(){var em=user.email.toLowerCase();
+    sb.from("trackers").select("data").eq("user_id",user.id).maybeSingle().then(function(r){
+      var remote=r.data&&r.data.data, local=loadLocal(em), pick=remote&&(!local.updated||remote.updated>=local.updated)?merge(remote):local;
+      enter(em,pick);if(!remote)save()})}
+
+  if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
+})();
+</script>
+<script>
+(function(){
+  var body=document.getElementById("sb-body"),eyes=document.getElementById("sb-eyes"),sh=document.getElementById("sb-shadow"),ball=document.getElementById("sbball");if(!ball)return;
+  var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var y=reduce?0:-260,vy=0,sq=0,vsq=0,landed=reduce,t0=performance.now(),look={x:0,y:0},tl={x:0,y:0},blink=0,next=t0+2600;
+  addEventListener("pointermove",function(e){var r=ball.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),d=Math.hypot(dx,dy)||1;tl.x=dx/d*Math.min(1,d/400);tl.y=dy/d*Math.min(1,d/400)});
+  ball.addEventListener("click",function(){vy=-12;landed=false});
+  function f(now){
+    if(document.body.classList.contains("in")){requestAnimationFrame(f);return}
+    if(!landed){vy+=.9;y+=vy;if(y>=0){y=0;if(Math.abs(vy)>3){vsq+=vy*.018;vy=-vy*.42}else{vy=0;landed=true}}}
+    vsq+=-sq*.18;vsq*=.78;sq+=vsq;
+    var br=landed&&!reduce?Math.sin((now-t0)/520)*.018:0,s=sq+br,sx=1+s,sy=1-s;
+    look.x+=(tl.x-look.x)*.08;look.y+=(tl.y-look.y)*.08;
+    if(now>next){blink=1;next=now+2600+Math.random()*2600}blink=Math.max(0,blink-.12);var bl=1-Math.sin(blink*Math.PI)*.9;
+    body.setAttribute("transform","translate(0 "+(y+100*(1-sy)).toFixed(2)+") scale("+sx.toFixed(3)+" "+sy.toFixed(3)+")");
+    eyes.setAttribute("transform","translate("+(look.x*14).toFixed(2)+" "+(look.y*10).toFixed(2)+") translate(0 -4) scale(1 "+bl.toFixed(3)+") translate(0 4)");
+    var lift=Math.max(0,-y)/260;sh.setAttribute("rx",(66*(1-lift*.6)*sx).toFixed(1));sh.setAttribute("opacity",(.35*(1-lift*.7)).toFixed(3));
+    requestAnimationFrame(f)}
+  requestAnimationFrame(f);
+})();
+</script>
+<script>
+(function(){
+  var c=document.getElementById("snowc");if(!c)return;var x=c.getContext("2d"),W,H,dpr,fl=[];
+  var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function size(){dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);
+    var n=Math.round(Math.min(140,W*H/9000));fl=[];for(var i=0;i<n;i++)fl.push(mk(true))}
+  function mk(any){var big=Math.random()<.08;return{x:Math.random()*W,y:any?Math.random()*H:-20,r:big?6+Math.random()*10:.8+Math.random()*2.2,big:big,
+    v:big?.5+Math.random()*.6:.35+Math.random()*.9,o:big?.07+Math.random()*.06:.18+Math.random()*.37,p:Math.random()*6.28,w:.3+Math.random()*.7}}
+  function draw(t){if(document.body.classList.contains("in")){requestAnimationFrame(draw);return}
+    x.clearRect(0,0,W,H);
+    for(var i=0;i<fl.length;i++){var f=fl[i];
+      if(!reduce){f.y+=f.v;f.x+=Math.sin(t/1600+f.p)*.35*f.w}
+      if(f.y>H+20){fl[i]=mk(false);continue}
+      if(f.big){var g=x.createRadialGradient(f.x,f.y,0,f.x,f.y,f.r);g.addColorStop(0,"rgba(201,216,246,"+f.o+")");g.addColorStop(1,"rgba(201,216,246,0)");x.fillStyle=g;x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);x.fill()}
+      else{x.fillStyle="rgba(220,230,250,"+f.o+")";x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);x.fill()}}
+    if(!reduce)requestAnimationFrame(draw)}
+  addEventListener("resize",size);size();requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>
