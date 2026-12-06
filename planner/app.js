@@ -429,6 +429,19 @@ function renderHome() {
           ? `${f.count} more deposits at this pace.`
           : "More than 12,000 deposits at this pace.",
   );
+  text("oh-total", money(b));
+  let cells = "";
+  for (let i = 0; i < 10; i++) {
+    const fill = Math.max(0, Math.min(1, (b / 100 - i * 100) / 100));
+    cells += `<div class="${fill >= 1 ? "full" : ""}"><b style="width:${fill * 100}%"></b><span>$${(i + 1) * 100}</span></div>`;
+  }
+  $("oh-cells").innerHTML = cells;
+  $("oh-note").innerHTML =
+    b >= GOAL
+      ? "<b>You made it.</b> Your first $1,000 is saved."
+      : f.date
+        ? `<b>${money(GOAL - b)} to go.</b> At your pace, you're there by <b>${f.date.toLocaleDateString("en-US", { month: "long", year: "numeric" })}</b>.`
+        : `<b>${money(GOAL - b)} to go.</b> Set your pace in My plan.`;
   renderBoost();
 }
 function renderBoost() {
