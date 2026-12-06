@@ -2030,3 +2030,21 @@ body:before,.orbit,.star,.stage-spark,.snow-orbit,.sample-tag,.sample-win,.live-
 :root{--radius:4px}
 .card,.notice,.forecast-card,.plan-summary{border-radius:4px!important;box-shadow:none!important;background:rgba(18,22,30,.88)}
 .landing h1{text-wrap:balance}
+
+
+/* ===== Old Home screen (Daniela 2026-12-06) ===== */
+#page-home > :not(.oldhome){display:none!important}
+.oldhome{padding:6vh 0 4vh}
+.oh-lbl{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.oh-big{font-weight:700;font-size:clamp(48px,7vw,84px);line-height:1;letter-spacing:-.04em;margin:14px 0 0;display:flex;align-items:baseline;gap:.15em;flex-wrap:wrap}
+.oh-big small{font-size:.4em;color:var(--muted);font-weight:700;letter-spacing:-.02em}
+.oh-cells{display:grid;grid-template-columns:repeat(10,1fr);margin-top:28px;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.oh-cells div{position:relative;height:56px;background:var(--card)}
+.oh-cells div+div{border-left:1px solid var(--line)}
+.oh-cells b{position:absolute;top:0;bottom:0;left:0;background:var(--lime);transition:width .6s}
+.oh-cells span{position:absolute;left:8px;bottom:6px;font-size:11px;color:var(--muted)}
+.oh-cells .full span{color:#0e1117}
+.oh-note{margin:22px 0 24px;color:var(--muted);font-size:clamp(17px,1.8vw,21px);max-width:60ch}
+.oh-note b{color:var(--text);font-weight:500}
+.oh-note .text-button{font-size:inherit;color:var(--text);text-decoration:underline}
+@media (max-width:600px){.oh-cells span{display:none}.oh-cells div{height:40px}}
