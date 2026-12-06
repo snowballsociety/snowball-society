@@ -1,0 +1,15 @@
+{
+  "name": "snowball-society-tracker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/core.test.js",
+    "test:e2e": "playwright test",
+    "serve": "python3 -m http.server 8765 --bind 127.0.0.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.58.2",
+    "prettier": "3.10.2"
+  }
+}
