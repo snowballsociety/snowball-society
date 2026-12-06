@@ -459,7 +459,7 @@ body.in #night{display:none}
   });
   $("codeform").addEventListener("submit",function(ev){
     ev.preventDefault();var c=$("code").value.replace(/\D/g,""),cn=$("code-note"),cb=$("code-go");
-    if(c.length!==6){cn.textContent="Enter the 6 digits from the email.";cn.classList.add("err");return}
+    if(c.length<6){cn.textContent="Enter the full code from the email.";cn.classList.add("err");return}
     cb.disabled=true;cb.textContent="…";
     sb.auth.verifyOtp({email:$("sent-to").textContent,token:c,type:"email"}).then(function(r){
       cb.disabled=false;cb.textContent="Sign in";
