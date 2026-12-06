@@ -326,7 +326,7 @@ function showWorkspace() {
 function leavePreview() {
   demo = false;
   $("workspace").hidden = true;
-  $("landing").hidden = false;
+  location.replace("../");
   $("account-button").hidden = true;
   $("back-home").hidden = false;
   history.replaceState(null, "", location.pathname);
@@ -828,7 +828,7 @@ $("signout").onclick = async () => {
     user = null;
     S = defaults();
     $("workspace").hidden = true;
-    $("landing").hidden = false;
+    location.replace("../");
     $("account-button").hidden = true;
     $("back-home").hidden = false;
     history.replaceState(null, "", location.pathname);
@@ -1015,7 +1015,7 @@ async function init() {
             "warning",
           );
         $("workspace").hidden = true;
-        $("landing").hidden = false;
+        location.replace("../");
         $("account-button").hidden = true;
         $("back-home").hidden = false;
       }
@@ -1026,7 +1026,7 @@ async function init() {
       if (result.data?.session && !user) {
         user = result.data.session.user;
         await pull();
-      }
+      } else if (!user && !new URLSearchParams(location.search).has("preview")) location.replace("../");
     } catch {
       text(
         "signin-error",

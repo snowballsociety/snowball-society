@@ -2048,3 +2048,5 @@ body:before,.orbit,.star,.stage-spark,.snow-orbit,.sample-tag,.sample-win,.live-
 .oh-note b{color:var(--text);font-weight:500}
 .oh-note .text-button{font-size:inherit;color:var(--text);text-decoration:underline}
 @media (max-width:600px){.oh-cells span{display:none}.oh-cells div{height:40px}}
+
+#landing{display:none!important}
