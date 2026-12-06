@@ -429,6 +429,7 @@ function renderHome() {
           ? `${f.count} more deposits at this pace.`
           : "More than 12,000 deposits at this pace.",
   );
+  if ($("oh-total")) {
   text("oh-total", money(b));
   let cells = "";
   for (let i = 0; i < 10; i++) {
@@ -442,6 +443,7 @@ function renderHome() {
       : f.date
         ? `<b>${money(GOAL - b)} to go.</b> At your pace, you're there by <b>${f.date.toLocaleDateString("en-US", { month: "long", year: "numeric" })}</b>.`
         : `<b>${money(GOAL - b)} to go.</b> Set your pace in My plan.`;
+  }
   renderBoost();
 }
 function renderBoost() {
@@ -983,7 +985,8 @@ async function pull() {
       estimate("setup");
       openDialog("onboarding");
     }
-  } catch {
+  } catch (e) {
+    console.error("tracker load failed", e);
     text(
       "loading-copy",
       "We couldn’t load your saved tracker. Please retry when connected. We haven’t changed your data.",
