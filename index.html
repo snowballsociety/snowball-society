@@ -483,7 +483,7 @@ body::before,.ref,.grid td.n,.grid th:first-child,.grid .why,.grid thead,.sheet 
     ev.preventDefault();var c=$("code").value.replace(/\D/g,""),cn=$("code-note"),cb=$("code-go");
     if(c.length<6){cn.textContent="Enter the full code from the email.";cn.classList.add("err");return}
     cb.disabled=true;cb.textContent="…";
-    sb.auth.verifyOtp({email:$("sent-to").textContent,token:c,type:"email"}).then(function(r){
+    sb.auth.verifyOtp({email:$("sent-to").textContent,token:c,type:"email"}).then(function(r){window.__sbJust=!r.error;
       cb.disabled=false;cb.textContent="Sign in";
       if(r.error){cn.textContent="That code didn't work. Check it or ask for a new one.";cn.classList.add("err");return}
       cn.textContent="";if(!user&&r.data&&r.data.user){user=r.data.user;pull()}
@@ -637,7 +637,9 @@ body::before,.ref,.grid td.n,.grid th:first-child,.grid .why,.grid thead,.sheet 
     sb.auth.getSession().then(function(r){var s=r.data&&r.data.session;if(s){user=s.user;pull()}});
     sb.auth.onAuthStateChange(function(ev,s){if(s&&!user){user=s.user;pull()}});
   } else startLocal();
-  function pull(){location.replace("planner/"+location.hash);return;var em=user.email.toLowerCase();
+  function pull(){if(window.__sbJust||/access_token|type=magiclink/.test(location.hash)){location.replace("planner/");return;}
+    $("email").style.display="none";$("go").textContent="Open my tracker";$("signin-note").textContent="You're signed in.";
+    $("signin").addEventListener("submit",function(e){e.preventDefault();e.stopImmediatePropagation();location.href="planner/"},true);return;var em=user.email.toLowerCase();
     sb.from("trackers").select("data").eq("user_id",user.id).maybeSingle().then(function(r){
       var remote=r.data&&r.data.data, local=loadLocal(em), pick=remote&&(!local.updated||remote.updated>=local.updated)?merge(remote):local;
       enter(em,pick);if(!remote)save()})}
