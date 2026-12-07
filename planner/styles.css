@@ -2129,3 +2129,6 @@ dialog h2{font-size:26px}
 .oh-cells .now b::after{display:none!important}
 .oh-big{background:none!important}
 .oh-big #oh-total{color:var(--text,#fafafa)!important}
+/* 2026-12-07: cells own the lime; Add savings neutral so they don't compete */
+.oldhome [data-transaction="deposit"]{background:#fafafa!important;color:#09090b!important;box-shadow:none!important;border-color:transparent!important}
+.oldhome [data-transaction="deposit"]:hover{background:#e4e4e7!important}
