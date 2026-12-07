@@ -17,7 +17,7 @@ import {
   transaction,
   removeTransaction,
   csv,
-} from "./core.js?v=20261207d";
+} from "./core.js?v=20261207e";
 const $ = (id) => document.getElementById(id),
   $$ = (s) => [...document.querySelectorAll(s)];
 const text = (id, value) => ($(id).textContent = value);
@@ -430,11 +430,23 @@ function renderHome() {
           : "More than 12,000 deposits at this pace.",
   );
   if ($("oh-total")) {
-  text("oh-total", money(b));
+  {
+    const el = $("oh-total"), to = b, from = window.__ohLast ?? 0;
+    window.__ohLast = to;
+    if (from === to || matchMedia("(prefers-reduced-motion: reduce)").matches) el.textContent = money(to);
+    else {
+      const t0 = performance.now(), d = 900;
+      const step = (t) => { const k = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - k, 3);
+        el.textContent = money(Math.round(from + (to - from) * e)); if (k < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    }
+  }
   let cells = "";
+  let nowSet = false;
   for (let i = 0; i < 10; i++) {
     const fill = Math.max(0, Math.min(1, (b / 100 - i * 100) / 100));
-    cells += `<div class="${fill >= 1 ? "full" : ""}"><b style="width:${fill * 100}%"></b><span>$${(i + 1) * 100}</span></div>`;
+    const cls = fill >= 1 ? "full" : !nowSet ? ((nowSet = true), "now") : "";
+    cells += `<div class="${cls}" style="--i:${i}"><b style="width:${fill * 100}%"></b><i aria-hidden="true">❄</i><span>$${(i + 1) * 100}</span></div>`;
   }
   $("oh-cells").innerHTML = cells;
   const NAMES = ["Snowflake", "Flurry", "Snowball", "Rolling", "Snowdrift", "Snowbank", "Blizzard", "Glacier", "Avalanche", "Snow legend"];

@@ -2100,3 +2100,24 @@ dialog h2{font-size:26px}
 
 /* 2026-12-07: stat cards removed */
 .oh-stats,#oh-badges,.oh-badges{display:none!important}
+
+/* 2026-12-07 delight pass */
+.oh-cells{gap:8px}
+.oh-cells div{height:72px;border-radius:14px;background:var(--card);transition:transform .2s}
+.oh-cells div:hover{transform:translateY(-2px)}
+.oh-cells b{background:linear-gradient(160deg,#e4ffa8,var(--lime) 55%,#b6e86a);border-radius:inherit}
+.oh-cells .full{border-color:transparent!important;box-shadow:0 6px 24px -8px rgba(212,245,150,.55);animation:ohPop .5s cubic-bezier(.2,1.6,.4,1) both;animation-delay:calc(var(--i)*70ms)}
+.oh-cells i{position:absolute;top:8px;right:10px;font-style:normal;font-size:16px;color:#0e1117;opacity:0;transform:scale(.4) rotate(-40deg);transition:.4s}
+.oh-cells .full i{opacity:.75;transform:none}
+.oh-cells .now{border:1px solid rgba(212,245,150,.6)!important;animation:ohGlow 2.4s ease-in-out infinite}
+.oh-cells .now b{background:linear-gradient(90deg,rgba(212,245,150,.25),rgba(212,245,150,.55));overflow:hidden}
+.oh-cells .now b::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);animation:ohShine 2.2s linear infinite;background-size:200% 100%}
+.oh-cells .now span{color:var(--text,#fafafa)}
+.oh-cells div:not(.full):not(.now){background:rgba(255,255,255,.02);border-style:dashed!important}
+@keyframes ohPop{0%{transform:scale(.6);opacity:0}100%{transform:none;opacity:1}}
+@keyframes ohGlow{0%,100%{box-shadow:0 0 0 0 rgba(212,245,150,0)}50%{box-shadow:0 0 0 6px rgba(212,245,150,.12)}}
+@keyframes ohShine{from{background-position:200% 0}to{background-position:-200% 0}}
+.oh-big{background:linear-gradient(180deg,#fff 40%,#cfd6c4);-webkit-background-clip:text;background-clip:text}
+.oh-big #oh-total{color:transparent;font-variant-numeric:tabular-nums}
+@media (max-width:700px){.oh-cells{gap:5px}.oh-cells div{height:48px;border-radius:10px}.oh-cells i{font-size:12px;top:auto;bottom:6px;right:50%;transform:translateX(50%)}.oh-cells .full i{transform:translateX(50%)}}
+@media (prefers-reduced-motion:reduce){.oh-cells .full,.oh-cells .now,.oh-cells .now b::after{animation:none}}
