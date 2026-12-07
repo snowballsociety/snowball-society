@@ -263,7 +263,7 @@ body.in #night{display:none}
 body::before,.ref,.grid td.n,.grid th:first-child,.grid .why,.grid thead,.sheet .title span,.ph .lbl,.ph p,#csv,.tab[data-p=account]{display:none!important}
 .grid td.name .c small.m{display:block!important;color:var(--dim);font-size:13px;font-weight:400;margin-top:2px}
 #plan-body tr:nth-child(n+6){display:none}
-</style>
+.cellform.only-btn{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;width:auto!important;justify-content:center;margin-left:auto;margin-right:auto}</style>
 </head>
 <body>
 
@@ -638,7 +638,7 @@ body::before,.ref,.grid td.n,.grid th:first-child,.grid .why,.grid thead,.sheet 
     sb.auth.onAuthStateChange(function(ev,s){if(s&&!user){user=s.user;pull()}});
   } else startLocal();
   function pull(){if(window.__sbJust||/access_token|type=magiclink/.test(location.hash)){location.replace("planner/");return;}
-    $("email").style.display="none";$("go").textContent="Open my tracker";$("signin-note").textContent="You're signed in.";
+    $("email").style.display="none";$("go").textContent="Open my tracker";$("signin-note").style.display="none";$("signin").classList.add("only-btn");
     $("signin").addEventListener("submit",function(e){e.preventDefault();e.stopImmediatePropagation();location.href="planner/"},true);return;var em=user.email.toLowerCase();
     sb.from("trackers").select("data").eq("user_id",user.id).maybeSingle().then(function(r){
       var remote=r.data&&r.data.data, local=loadLocal(em), pick=remote&&(!local.updated||remote.updated>=local.updated)?merge(remote):local;
