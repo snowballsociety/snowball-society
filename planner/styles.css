@@ -2097,3 +2097,6 @@ dialog h2{font-size:26px}
 .transaction-row p{font-size:14px}
 .tx-amount{font-size:18px;font-weight:700}
 @media (max-width:700px){.oh-stats{grid-template-columns:1fr 1fr}.oh-stats .oh-stat:last-child{grid-column:1/-1}.oh-cells div{height:44px}.oh-cells span{display:none}}
+
+/* 2026-12-07: stat cards removed */
+.oh-stats{display:none!important}
