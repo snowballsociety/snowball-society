@@ -2050,3 +2050,9 @@ body:before,.orbit,.star,.stage-spark,.snow-orbit,.sample-tag,.sample-win,.live-
 @media (max-width:600px){.oh-cells span{display:none}.oh-cells div{height:40px}}
 
 #landing{display:none!important}
+
+/* History merged into home (Daniela 2026-12-07) */
+.navigation [data-page="log"],.oh-history .section-heading{display:none!important}
+.oh-history{padding-top:0}
+.oh-h{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
+.oh-history .history-card{padding:0;background:none!important;border:0}
