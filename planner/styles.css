@@ -2132,3 +2132,14 @@ dialog h2{font-size:26px}
 /* 2026-12-07: cells own the lime; Add savings neutral so they don't compete */
 .oldhome [data-transaction="deposit"]{background:#fafafa!important;color:#09090b!important;box-shadow:none!important;border-color:transparent!important}
 .oldhome [data-transaction="deposit"]:hover{background:#e4e4e7!important}
+/* 2026-12-07: no tiny text in dialogs */
+dialog .eyebrow{display:none!important}
+dialog h2{font-size:clamp(30px,4vw,40px)!important}
+dialog p,dialog .form-hint{font-size:19px!important;line-height:1.45}
+dialog label{font-size:18px!important;font-weight:600}
+dialog .segmented button,dialog .segmented label{font-size:18px!important;font-weight:600;min-height:52px}
+dialog input,dialog select,dialog textarea{font-size:20px!important}
+dialog .money-input.large input{font-size:34px!important}
+dialog .money-input span{font-size:20px}
+dialog .amount-chips button{font-size:17px!important;min-height:44px}
+dialog .button,dialog .text-button{font-size:18px!important}
