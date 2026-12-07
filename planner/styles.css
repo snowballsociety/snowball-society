@@ -2121,3 +2121,11 @@ dialog h2{font-size:26px}
 .oh-big #oh-total{color:transparent;font-variant-numeric:tabular-nums}
 @media (max-width:700px){.oh-cells{gap:5px}.oh-cells div{height:48px;border-radius:10px}.oh-cells i{font-size:12px;top:auto;bottom:6px;right:50%;transform:translateX(50%)}.oh-cells .full i{transform:translateX(50%)}}
 @media (prefers-reduced-motion:reduce){.oh-cells .full,.oh-cells .now,.oh-cells .now b::after{animation:none}}
+/* 2026-12-07 Daniela hates gradients: flat, no glow/shadow */
+.oh-cells b{background:var(--lime)!important}
+.oh-cells .full{box-shadow:none!important}
+.oh-cells .now{animation:none!important;box-shadow:none!important}
+.oh-cells .now b{background:rgba(200,245,138,.35)!important}
+.oh-cells .now b::after{display:none!important}
+.oh-big{background:none!important}
+.oh-big #oh-total{color:var(--text,#fafafa)!important}
