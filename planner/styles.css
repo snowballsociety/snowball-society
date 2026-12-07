@@ -2099,4 +2099,4 @@ dialog h2{font-size:26px}
 @media (max-width:700px){.oh-stats{grid-template-columns:1fr 1fr}.oh-stats .oh-stat:last-child{grid-column:1/-1}.oh-cells div{height:44px}.oh-cells span{display:none}}
 
 /* 2026-12-07: stat cards removed */
-.oh-stats,#oh-badges{display:none!important}
+.oh-stats,#oh-badges,.oh-badges{display:none!important}
