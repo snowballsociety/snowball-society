@@ -2056,3 +2056,44 @@ body:before,.orbit,.star,.stage-spark,.snow-orbit,.sample-tag,.sample-win,.live-
 .oh-history{padding-top:0}
 .oh-h{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
 .oh-history .history-card{padding:0;background:none!important;border:0}
+
+
+/* ===== shadcn-style system + game feel (Daniela 2026-12-07) ===== */
+:root{--bg:#09090b;--card:#18181b;--line:#27272a;--muted:#a1a1aa;--text:#fafafa;--radius:14px}
+body{font-size:17px;line-height:1.6;background:var(--bg)}
+.navigation [data-page="challenges"],#page-challenges{display:none!important}
+.navigation button{font-size:16px;font-weight:600}
+.muted,.form-hint,.privacy-note,.sync-status,.progress-label,label{font-size:15px!important}
+.button{border-radius:10px;min-height:48px;padding:0 22px;font-size:16px;font-weight:700;gap:10px;box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 6px 20px -8px rgba(200,245,138,.45)}
+.button:hover{transform:translateY(-1px)}
+.button.secondary,.button.small{border-radius:10px}
+.card{border-radius:var(--radius)!important;border:1px solid var(--line)!important;background:var(--card)!important;box-shadow:0 1px 2px rgba(0,0,0,.4)}
+input,select{font-size:16px!important;border-radius:10px!important}
+dialog{border-radius:18px!important;border:1px solid var(--line)!important;background:var(--card)!important}
+dialog h2{font-size:26px}
+.page-heading h1{font-size:clamp(32px,4vw,44px);letter-spacing:-.03em}
+
+/* home stats */
+.oh-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 36px}
+.oh-stat{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:18px 20px}
+.oh-stat .k{font-size:14px;color:var(--muted);font-weight:500}
+.oh-stat .v{font-size:28px;font-weight:700;letter-spacing:-.02em;margin-top:4px;display:flex;align-items:center;gap:10px}
+.oh-stat .s{font-size:14px;color:var(--muted)}
+.oh-xp{height:8px;border-radius:99px;background:#27272a;overflow:hidden;margin-top:10px}
+.oh-xp b{display:block;height:100%;background:var(--lime);border-radius:99px;transition:width .6s}
+.oh-lbl{font-size:14px;letter-spacing:.04em}
+.oh-cells{border-radius:14px;gap:6px;border:0;background:none}
+.oh-cells div{border-radius:10px;border:1px solid var(--line)!important;height:64px;overflow:hidden}
+.oh-cells span{font-size:13px;font-weight:600}
+.oh-note{font-size:20px}
+.oh-badges{display:flex;flex-wrap:wrap;gap:10px;margin:36px 0 8px}
+.oh-badge{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px 8px 8px;font-size:15px;font-weight:600;color:var(--muted)}
+.oh-badge i{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-style:normal;background:#27272a;font-size:16px}
+.oh-badge.on{color:var(--text);border-color:#3f4a2c}
+.oh-badge.on i{background:var(--lime);color:#09090b}
+.oh-h{font-size:14px!important;letter-spacing:.04em!important;margin-top:40px!important}
+.transaction-row{font-size:16px;border-radius:12px}
+.transaction-row strong{font-size:16px}
+.transaction-row p{font-size:14px}
+.tx-amount{font-size:18px;font-weight:700}
+@media (max-width:700px){.oh-stats{grid-template-columns:1fr 1fr}.oh-stats .oh-stat:last-child{grid-column:1/-1}.oh-cells div{height:44px}.oh-cells span{display:none}}

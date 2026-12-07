@@ -437,6 +437,38 @@ function renderHome() {
     cells += `<div class="${fill >= 1 ? "full" : ""}"><b style="width:${fill * 100}%"></b><span>$${(i + 1) * 100}</span></div>`;
   }
   $("oh-cells").innerHTML = cells;
+  const NAMES = ["Snowflake", "Flurry", "Snowball", "Rolling", "Snowdrift", "Snowbank", "Blizzard", "Glacier", "Avalanche", "Snow legend"];
+  const dollars = Math.max(0, b / 100);
+  const lvl = Math.min(10, Math.floor(dollars / 100) + 1);
+  text("oh-level", `${lvl} · ${NAMES[lvl - 1]}`);
+  text("oh-level-s", lvl >= 10 ? "Max level" : `$${Math.ceil(lvl * 100 - dollars)} to level ${lvl + 1}`);
+  $("oh-xp").style.width = (lvl >= 10 ? 100 : (dollars % 100)) + "%";
+  const weeks = new Set(
+    S.log
+      .filter((r) => cents(r.add) > 0 && r.date)
+      .map((r) => {
+        const d = new Date(r.date + "T12:00:00");
+        d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
+        return d.toISOString().slice(0, 10);
+      }),
+  );
+  let streak = 0;
+  const wk = new Date();
+  wk.setHours(12, 0, 0, 0);
+  wk.setDate(wk.getDate() - ((wk.getDay() + 6) % 7));
+  if (!weeks.has(wk.toISOString().slice(0, 10))) wk.setDate(wk.getDate() - 7);
+  while (weeks.has(wk.toISOString().slice(0, 10))) {
+    streak++;
+    wk.setDate(wk.getDate() - 7);
+  }
+  text("oh-streak", `${streak} ${streak === 1 ? "week" : "weeks"} 🔥`);
+  text("oh-streak-s", streak ? "Save this week to keep it going" : "Save this week to start one");
+  const BADGES = [[10, "First $10", "❄"], [100, "$100 club", "★"], [250, "Quarter way", "◆"], [500, "Halfway", "▲"], [750, "Almost there", "⚡"], [1000, "First $1,000", "♛"]];
+  const got = BADGES.filter((x) => dollars >= x[0]);
+  text("oh-bcount", `${got.length} of ${BADGES.length}`);
+  const nb = BADGES.find((x) => dollars < x[0]);
+  text("oh-bnext", nb ? `Next: ${nb[1]}` : "All badges earned");
+  $("oh-badges").innerHTML = BADGES.map((x) => `<span class="oh-badge ${dollars >= x[0] ? "on" : ""}"><i aria-hidden="true">${x[2]}</i>${x[1]}</span>`).join("");
   $("oh-note").innerHTML =
     b >= GOAL
       ? "<b>You made it.</b> Your first $1,000 is saved."

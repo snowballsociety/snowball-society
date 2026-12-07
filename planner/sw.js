@@ -1,5 +1,5 @@
 // Cache only the public app shell. Account requests and tokens never enter Cache Storage.
-const CACHE = "first1000-v7";
+const CACHE = "first1000-v8";
 const FILES = [
   "./",
   "index.html",
