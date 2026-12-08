@@ -21,7 +21,7 @@
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
     <link rel="icon" href="../favicon.png" />
-    <link rel="stylesheet" href="styles.css?v=20261208a" />
+    <link rel="stylesheet" href="styles.css?v=20261208s" />
     <script
       src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"
       defer
@@ -32,7 +32,7 @@
         key: "sb_publishable_R2qqh4SF0LjHyZp_rmJeiQ_50tiRNyd",
       };
     </script>
-    <script type="module" src="app.js?v=20261208a"></script>
+    <script type="module" src="app.js?v=20261208s"></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -205,7 +205,8 @@
           ><button id="retry-sync" class="text-button">Retry sync</button>
         </div>
         <nav class="navigation" aria-label="Tracker">
-          <button data-page="home" aria-current="page">My snowball</button
+          <button data-page="start">Start here</button
+          ><button data-page="home" aria-current="page">My snowball</button
           ><button data-page="log">History</button
           ><button data-page="plan">My plan</button
           ><button data-page="challenges">Challenges</button
@@ -213,6 +214,7 @@
             >Loading…</span
           >
         </nav>
+        <section id="page-start" class="page" hidden><div class="st" id="st"></div></section>
         <section id="page-home" class="page" aria-labelledby="home-title">
           <div class="oldhome">
             <div class="oh-stats">
@@ -221,7 +223,7 @@
               <div class="oh-stat"><div class="k">Badges</div><div class="v" id="oh-bcount">0</div><div class="s" id="oh-bnext"></div></div>
             </div>
             <div class="oh-lbl">Saved toward your first $1,000</div>
-            <img id="x-ball" class="x-ball" src="snowball.svg" alt="" aria-hidden="true" /><div class="oh-big"><span id="oh-total">$0</span><small>/ $1,000</small></div>
+            <div class="x-hero" id="x-hero" aria-hidden="true"></div><div class="oh-big"><span id="oh-total">$0</span><small>/ $1,000</small></div>
             <div class="oh-cells" id="oh-cells"></div>
             <p class="oh-note" id="oh-note"></p>
             <button class="button" data-transaction="deposit">Add savings</button>

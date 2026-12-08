@@ -17,8 +17,8 @@ import {
   transaction,
   removeTransaction,
   csv,
-} from "./core.js?v=20261208a";
-import { renderExtras } from "./extras.js?v=20261208a";
+} from "./core.js?v=20261208s";
+import { renderExtras } from "./extras.js?v=20261208s";
 const $ = (id) => document.getElementById(id),
   $$ = (s) => [...document.querySelectorAll(s)];
 const text = (id, value) => ($(id).textContent = value);
@@ -288,8 +288,8 @@ $("conflict-local").onclick = () => {
 $("conflict-dialog").addEventListener("cancel", (e) => e.preventDefault());
 function go(name, { focus = false } = {}) {
   if (name === "steps") name = "challenges";
-  if (!["home", "log", "plan", "challenges", "account"].includes(name))
-    name = "home";
+  if (!["start", "home", "log", "plan", "challenges", "account"].includes(name))
+    name = window.__needsStart ? "start" : "home";
   page = name;
   $$(".page").forEach((el) => (el.hidden = el.id !== `page-${name}`));
   $$(".navigation button").forEach((b) => {
@@ -324,6 +324,8 @@ function showWorkspace() {
   render();
   go(location.hash.slice(1));
 }
+window.__go = (n) => go(n, { focus: false });
+window.__deposit = () => openTransaction("deposit");
 function leavePreview() {
   demo = false;
   $("workspace").hidden = true;

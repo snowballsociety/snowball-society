@@ -1,5 +1,5 @@
 // Snowball Society tracker extras (2026-12-08): every tip and number here comes from our videos.
-import { GOAL, balance, cents, money, today, forecast, plan, advance } from "./core.js?v=20261208a";
+import { GOAL, balance, cents, money, today, forecast, plan, advance } from "./core.js?v=20261208s";
 
 // Paste a video's YouTube link here and its tip gets a "Watch" link.
 const VIDEOS = {
@@ -51,68 +51,92 @@ export function streak(S) {
 }
 function weeklyCents(S) { const p = plan(S); return p.cadence === "weekly" ? p.amount : p.cadence === "fortnightly" ? p.amount / 2 : (p.amount * 12) / 52; }
 
+
+const RINGS = [100, 250, 500, 1000];
+const rOf = (d) => 34 + 116 * Math.pow(Math.min(1000, Math.max(0, d)) / 1000, 0.7);
+function hero(b) {
+  const d = b / 100, W = 360, H = 320, base = 300, cx = W / 2;
+  let g = "";
+  for (const v of RINGS) {
+    if (v <= d) continue;
+    const r = rOf(v);
+    g += `<circle cx="${cx}" cy="${base - r}" r="${r}" class="ring"/><text x="${cx}" y="${base - 2 * r - 8}" class="ring-t">$${v.toLocaleString("en-US")}</text>`;
+  }
+  const r = rOf(d), sz = r * 2 * 1.1;
+  g += `<image href="snowball.svg" x="${cx - sz / 2}" y="${base - sz * (250 / 220) * 0.94}" width="${sz}" height="${sz * 250 / 220}" class="ball"/>`;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Your snowball and the sizes it grows to next">${g}</svg>`;
+}
+
+function startPage(S, save, st) {
+  const el = document.getElementById("st");
+  if (!el) return;
+  const b = balance(S), remaining = Math.max(0, GOAL - b);
+  const leaks = S.leaks || {};
+  const s1 = !!S.goal, s2 = b > 0 || S.log.length > 0, s3 = Object.values(leaks).some((l) => l.on), s4 = !!S.remind;
+  const n = [s1, s2, s3, s4].filter(Boolean).length;
+  window.__needsStart = n < 2;
+  const def = S.goal?.date || today(advance(new Date(), "monthly", 6));
+  const step = (i, done, title, sub, inner) => `<li class="st-step${done ? " done" : ""}"><span class="st-n">${done ? "✓" : i}</span><div><h2>${title}</h2><p class="st-sub">${sub}</p>${inner}</div></li>`;
+  el.innerHTML = `<h1 class="st-h">Start here.</h1><p class="st-lead">Four small steps. About two minutes.</p>
+  <div class="st-bar" aria-label="${n} of 4 done"><b style="width:${n * 25}%"></b></div><p class="st-count">${n} of 4 done</p>
+  <ol class="st-list">
+  ${step(1, s1, "Pick your date", "When do you want your first $1,000?", s1 && !S.goalEdit ? `<p class="st-done">${money(Math.ceil(weeklyCents(S) / 100) * 100)} a week, done by ${fmtDate(D(S.goal.date))}. <button class="x-link" id="st-edit">Change</button></p>` : `<div class="st-row"><input type="date" id="st-date" value="${def}" min="${today()}"><button class="button" id="st-go">Set my date</button></div><p class="st-out" id="st-out"></p>`)}
+  ${step(2, s2, "Add what you already have", "Even $0 counts. Most people start from nothing.", s2 ? `<p class="st-done">${money(b)} saved so far.</p>` : `<button class="button" id="st-dep">Add savings</button>`)}
+  ${step(3, s3, "Find one leak", "Money that leaves and gives you nothing you'd miss.", `<button class="button ghost" id="st-leak">${s3 ? "See my leaks" : "Find a leak"}</button>`)}
+  ${step(4, s4, "Get a Sunday check-in", "One email a week. Five minutes. Stop anytime.", `<label class="x-check"><input type="checkbox" id="st-remind" ${s4 ? "checked" : ""}> Email me every Sunday</label>`)}
+  </ol>
+  ${n === 4 ? `<button class="button" id="st-home">Go to my snowball</button>` : ""}`;
+  const di = el.querySelector("#st-date");
+  if (di) {
+    const upd = () => { const w = weeksBetween(new Date(), D(di.value || today())); el.querySelector("#st-out").innerHTML = `That's <b>${money(Math.ceil(remaining / w / 100) * 100)} a week</b>.`; };
+    di.oninput = upd; upd();
+    el.querySelector("#st-go").onclick = () => { const w = weeksBetween(new Date(), D(di.value)); save({ ...S, goal: { date: di.value }, goalEdit: false, savingsPlan: { ...plan(S), amount: Math.ceil(remaining / w / 100), cadence: "weekly", day: today() } }, "Date set."); };
+  }
+  const q = (id, f) => { const x = el.querySelector(id); if (x) x.onclick = f; };
+  q("#st-edit", () => save({ ...S, goalEdit: true }));
+  q("#st-dep", () => window.__deposit?.());
+  q("#st-leak", () => { window.__go?.("home"); setTimeout(() => { const d = document.getElementById("x-leaks-d"); if (d) { d.open = true; d.scrollIntoView({ behavior: "smooth" }); } }, 50); });
+  q("#st-home", () => window.__go?.("home"));
+  const r = el.querySelector("#st-remind"); if (r) r.onchange = () => save({ ...S, remind: r.checked }, r.checked ? "See you Sunday." : "Reminder off.");
+}
+
 export function renderExtras(S, save) {
   const root = document.getElementById("x-home");
   if (!root) return;
   const b = balance(S), done = b >= GOAL, remaining = Math.max(0, GOAL - b);
-  // growing snowball
-  const ball = document.getElementById("x-ball");
-  if (ball) ball.style.setProperty("--s", (0.45 + 0.75 * Math.min(1, b / GOAL)).toFixed(3));
+  startPage(S, save);
+  const hz = document.getElementById("x-hero");
+  if (hz) hz.innerHTML = hero(b);
+  const nextRing = RINGS.find((v) => v * 100 > b);
+  const note = document.getElementById("oh-note");
+  if (note) note.innerHTML = done ? "You did it." : `<b>${money(nextRing * 100 - b)}</b> to your next size: ${money(nextRing * 100)}.`;
 
   if (done) { root.innerHTML = finish(S); wire(root, S, save); return; }
 
   const st = streak(S);
   const step = b >= 50000 ? 2 : b >= 10000 ? 1 : 0;
   const pool = TIPS.filter((t) => t[0] === step);
-  const wk = Math.floor(Date.now() / (7 * 864e5));
-  const tip = pool[wk % pool.length], v = VIDEOS[tip[2]];
+  const tip = pool[Math.floor(Date.now() / (7 * 864e5)) % pool.length], v = VIDEOS[tip[2]];
   const leaks = S.leaks || {};
   const leakMonthly = LEAKS.reduce((n, [id, , def]) => n + (leaks[id]?.on ? Number(leaks[id].amt ?? def) || 0 : 0), 0);
   const weekly = weeklyCents(S);
 
-  let h = "";
-  // 1. 60-second start
-  if (!S.goal || S.goalEdit) {
-    const def = S.goal?.date || today(advance(new Date(), "monthly", 6));
-    h += `<section class="x-sec x-start"><h3>Your 60-second start</h3>
-      <label class="x-row">I want my first $1,000 by <input type="date" id="x-date" value="${def}" min="${today()}"></label>
-      <p class="x-big" id="x-start-out"></p>
-      <button class="button" id="x-start-go">Start this plan</button></section>`;
-  } else {
-    h += `<section class="x-sec"><p class="x-line"><b>${money(Math.ceil(weekly / 100) * 100)} a week</b> gets you there by <b>${fmtDate(D(S.goal.date))}</b>. <button class="x-link" id="x-start-edit">Change</button></p></section>`;
-  }
-  // 5. streak
-  h += `<section class="x-sec"><p class="x-line">${st.n ? `<b>${st.n} ${st.n === 1 ? "week" : "weeks"} in a row.</b> ${st.thisWeek ? "This week is done." : "Save any amount this week to keep it going."}` : "<b>No streak yet.</b> Save any amount this week to start one."}</p></section>`;
-  // 4. tip of the week
-  h += `<section class="x-sec"><h3>This week's tip</h3><p class="x-tip">${esc(tip[1])}</p>
-    <p class="x-src">From our video “${esc(v.title)}”${v.url ? ` · <a href="${esc(v.url)}" target="_blank" rel="noopener">Watch</a>` : ""}</p></section>`;
-  // 6. what if
-  if (weekly > 0) h += `<section class="x-sec"><h3>What if you saved a little more?</h3>
-    <label class="x-row">+ <b id="x-wi-v">$10</b> a week <input type="range" id="x-wi" min="0" max="50" step="5" value="10"></label>
-    <p class="x-big" id="x-wi-out"></p></section>`;
-  // 3. leak finder
-  h += `<section class="x-sec"><h3>Find your leaks</h3><p class="x-sub">Tick what you'll cut. A leak is money that leaves and gives you nothing you'd miss.</p><div class="x-leaks">`;
+  let h = `<div class="x-meta">`;
+  h += S.goal ? `<span><b>${money(Math.ceil(weekly / 100) * 100)}</b> a week · done by <b>${fmtDate(D(S.goal.date))}</b></span>` : `<button class="x-link" data-go="start">Pick your date</button>`;
+  h += `<span>${st.n ? `🔥 <b>${st.n}</b> ${st.n === 1 ? "week" : "weeks"} in a row` : "No streak yet"}</span></div>`;
+  h += `<div class="x-tipbox"><p class="x-k">This week's tip</p><p class="x-tip">${esc(tip[1])}</p><p class="x-src">From “${esc(v.title)}”${v.url ? ` · <a href="${esc(v.url)}" target="_blank" rel="noopener">Watch</a>` : ""}</p></div>`;
+  h += `<details class="x-d"${weekly > 0 ? "" : " hidden"}><summary>What if I saved a little more?</summary>
+    <label class="x-row">+ <b id="x-wi-v">$10</b> a week <input type="range" id="x-wi" min="0" max="50" step="5" value="10"></label><p class="x-big" id="x-wi-out"></p></details>`;
+  h += `<details class="x-d" id="x-leaks-d"${S.leaksOpen ? " open" : ""}><summary>Find your leaks${leakMonthly ? ` <em>${money(leakMonthly * 1200)} a year</em>` : ""}</summary><div class="x-leaks">`;
   for (const [id, label, def] of LEAKS) {
     const L = leaks[id] || {};
     h += `<label class="x-leak"><input type="checkbox" data-leak="${id}" ${L.on ? "checked" : ""}><span>${label}</span><span class="x-amt">$<input inputmode="decimal" data-leak-amt="${id}" value="${L.amt ?? def}"> a month</span></label>`;
   }
-  h += `</div><p class="x-big">${leakMonthly ? `That's <b>${money(leakMonthly * 1200)}</b> a year.${remaining ? ` Your $1,000 in about ${Math.max(1, Math.ceil(remaining / (leakMonthly * 100)))} months from leaks alone.` : ""}` : "Tick a leak to see what it costs you in a year."}</p>
-    <p class="x-src">A plugged leak isn't savings until you move it.</p></section>`;
-  // 7. reminder
-  h += `<section class="x-sec"><label class="x-check"><input type="checkbox" id="x-remind" ${S.remind ? "checked" : ""}> Email me a 5-minute money check every Sunday</label></section>`;
+  h += `</div><p class="x-big">${leakMonthly ? `That's <b>${money(leakMonthly * 1200)}</b> a year.${remaining ? ` Your $1,000 in about ${Math.max(1, Math.ceil(remaining / (leakMonthly * 100)))} months from leaks alone.` : ""}` : "Tick a leak to see what it costs you in a year."}</p><p class="x-src">A plugged leak isn't savings until you move it.</p></details>`;
+  h += `<details class="x-d"><summary>Sunday check-in${S.remind ? " <em>On</em>" : ""}</summary><label class="x-check"><input type="checkbox" id="x-remind" ${S.remind ? "checked" : ""}> Email me a 5-minute money check every Sunday</label></details>`;
   root.innerHTML = h;
   wire(root, S, save);
-
-  const out = root.querySelector("#x-start-out"), di = root.querySelector("#x-date");
-  if (out && di) {
-    const upd = () => { const w = weeksBetween(new Date(), D(di.value || today())); out.innerHTML = `<b>${money(Math.ceil(remaining / w / 100) * 100)} a week</b> gets you there by <b>${fmtDate(D(di.value || today()))}</b>.`; };
-    di.oninput = upd; upd();
-    root.querySelector("#x-start-go").onclick = () => {
-      const w = weeksBetween(new Date(), D(di.value)), amt = Math.ceil(remaining / w / 100);
-      const p = plan(S);
-      save({ ...S, goal: { date: di.value }, goalEdit: false, savingsPlan: { ...p, amount: amt, cadence: "weekly", day: today() } }, "Plan saved. Let's roll.");
-    };
-  }
+  root.querySelectorAll("[data-go]").forEach((x) => (x.onclick = () => window.__go?.(x.dataset.go)));
   const wi = root.querySelector("#x-wi");
   if (wi) {
     const upd = () => {
@@ -147,9 +171,9 @@ function wire(root, S, save) {
   const r = root.querySelector("#x-remind"); if (r) r.onchange = () => save({ ...S, remind: r.checked }, r.checked ? "We'll email you every Sunday." : "Reminder off.");
   const c = root.querySelector("#x-course"); if (c) c.onclick = () => save({ ...S, courseWaitlist: today() }, "You're on the list.");
   root.querySelectorAll("[data-leak]").forEach((el) => (el.onchange = () => {
-    const id = el.dataset.leak, L = { ...(S.leaks || {}) }; L[id] = { ...(L[id] || {}), on: el.checked }; save({ ...S, leaks: L });
+    const id = el.dataset.leak, L = { ...(S.leaks || {}) }; L[id] = { ...(L[id] || {}), on: el.checked }; save({ ...S, leaks: L, leaksOpen: true });
   }));
   root.querySelectorAll("[data-leak-amt]").forEach((el) => (el.onchange = () => {
-    const id = el.dataset.leakAmt, n = Math.max(0, Math.min(10000, Number(el.value) || 0)), L = { ...(S.leaks || {}) }; L[id] = { ...(L[id] || {}), amt: n }; save({ ...S, leaks: L });
+    const id = el.dataset.leakAmt, n = Math.max(0, Math.min(10000, Number(el.value) || 0)), L = { ...(S.leaks || {}) }; L[id] = { ...(L[id] || {}), amt: n }; save({ ...S, leaks: L, leaksOpen: true });
   }));
 }
