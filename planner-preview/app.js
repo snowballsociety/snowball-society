@@ -17,8 +17,8 @@ import {
   transaction,
   removeTransaction,
   csv,
-} from "./core.js?v=20261208r";
-import { renderExtras } from "./extras.js?v=20261208r";
+} from "./core.js?v=20261208t";
+import { renderExtras } from "./extras.js?v=20261208t";
 const $ = (id) => document.getElementById(id),
   $$ = (s) => [...document.querySelectorAll(s)];
 const text = (id, value) => ($(id).textContent = value);

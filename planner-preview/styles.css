@@ -2238,3 +2238,36 @@ dialog .button,dialog .text-button{font-size:18px!important}
 html,body{background:#121B2B!important}
 .x-hero .ring{stroke:rgba(255,255,255,.22)}
 .st-bar{background:rgba(255,255,255,.1)}
+/* 2026-12-08 Start here as an experience: one question at a time */
+.st{max-width:620px}
+.xp{min-height:72vh;display:flex;flex-direction:column;align-items:center;text-align:center;animation:xpIn .45s cubic-bezier(.2,.8,.3,1) both}
+@keyframes xpIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.xp-top{width:100%;display:flex;justify-content:space-between;align-items:center;font-size:16px;margin-bottom:12px}
+.xp-top .x-link{font-size:16px}
+.xp-dots{display:flex;gap:8px}
+.xp-dots i{width:28px;height:6px;border-radius:3px;background:rgba(255,255,255,.14)}
+.xp-dots i.on{background:rgba(255,255,255,.55)}
+.xp-dots i.cur{background:var(--lime)}
+.xp-ball{transform:scale(.8);margin:6px 0 0}
+.xp-q{font-size:clamp(32px,5.4vw,48px);line-height:1.1;letter-spacing:-.03em;margin:18px 0 28px;max-width:16ch;text-wrap:balance}
+.xp-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.xp-chip{font:inherit;font-size:18px;font-weight:600;padding:14px 22px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:transparent;color:#fafafa;cursor:pointer;transition:background .2s,color .2s,transform .15s}
+.xp-chip:active,.xp-tile:active{transform:scale(.96)}
+.xp-chip.on{background:#fafafa;color:#09090b;border-color:#fafafa}
+.xp-tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;width:100%}
+.xp-tile{font:inherit;text-align:left;padding:18px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.03);color:#fafafa;cursor:pointer;display:flex;flex-direction:column;gap:6px;transition:background .2s,border-color .2s,transform .15s}
+.xp-tile span{font-size:17px;font-weight:600}
+.xp-tile em{font-style:normal;font-size:15px;color:var(--muted)}
+.xp-tile.on{border-color:var(--lime);background:rgba(200,245,138,.1)}
+.xp-payoff{min-height:110px;margin:28px 0 8px;display:flex;flex-direction:column;justify-content:center}
+.xp-pay{margin:0;font-size:22px;color:var(--muted)}
+.xp-pay b{display:block;font-size:clamp(56px,9vw,84px);line-height:1;color:#fafafa;letter-spacing:-.04em;animation:xpPop .35s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes xpPop{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
+.xp-paysub{margin:8px 0 0;font-size:19px;color:var(--muted)}
+.xp-go{min-width:240px;min-height:56px;font-size:18px!important;margin-top:10px}
+.xp-two{display:flex;flex-direction:column;gap:10px;align-items:center}
+@media (max-width:600px){.xp-tiles{grid-template-columns:1fr}}
+/* no glow or shadow on any button */
+button,.button,a.button,[role=button]{box-shadow:none!important;text-shadow:none!important;filter:none!important}
+button:hover,.button:hover,button:focus,.button:focus{box-shadow:none!important}
+button:focus-visible,.button:focus-visible{outline:2px solid #fafafa;outline-offset:2px}
