@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <script>
+      try {
+        if (!/preview/.test(location.search) && !Object.keys(localStorage).some((k) => /^sb-.*-auth-token$/.test(k)))
+          location.replace("../");
+      } catch (e) {}
+    </script>
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0E1117" />
+    <meta
+      name="description"
+      content="Your first $1,000 starts here. Make a free savings plan, track small wins and watch your snowball grow. No bank connection. No subscription."
+    />
+    <title>First $1,000 · Snowball Society</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="icon" href="../favicon.png" />
+    <link rel="stylesheet" href="styles.css?v=20261208p" />
+    <script
+      src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"
+      defer
+    ></script>
+    <script>
+      window.SB_CONFIG = {
+        url: "https://trrnuhezuudfhwzvwhbz.supabase.co",
+        key: "sb_publishable_R2qqh4SF0LjHyZp_rmJeiQ_50tiRNyd",
+      };
+    </script>
+    <script type="module" src="app.js?v=20261208p"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <form
+      name="tracker-signup"
+      data-netlify="true"
+      netlify-honeypot="company"
+      hidden
+    >
+      <input name="email" /><input name="company" />
+    </form>
+    <header class="site-header">
+      <a href="../" aria-label="Snowball Society home"
+        ><img
+          class="wordmark"
+          src="wordmark.svg"
+          alt="Snowball Society"
+          width="132"
+          height="42" /></a
+      ><span class="header-label">THE FIRST $1,000 CLUB</span
+      ><button class="button small secondary" id="account-button" hidden>
+        My account <span aria-hidden="true">↗</span></button
+      ><a class="quiet-link" href="../" id="back-home">Back to the society ↗</a>
+    </header>
+    <main id="main">
+      <section id="landing" class="landing">
+        <div class="landing-copy">
+          <div class="eyebrow">
+            <span class="live-dot"></span> SMALL STARTS. BIG ENERGY.
+          </div>
+          <h1>Save your first <em>$1,000.</em></h1>
+          <p class="lead">Every snowball starts at $0. Start yours with our free tracker.</p>
+          <form id="signin" class="signup-form">
+            <label for="email">Your email. Your fresh start.</label>
+            <div class="email-row">
+              <input
+                id="email"
+                type="email"
+                autocomplete="email"
+                placeholder="you@example.com"
+                required
+                maxlength="254"
+              /><button class="button" id="signin-submit">
+                Start saving <span aria-hidden="true">↗</span>
+              </button>
+            </div>
+            <div class="hp" aria-hidden="true">
+              <label
+                >Company<input name="company" tabindex="-1" autocomplete="off"
+              /></label>
+            </div>
+            <p class="form-hint">
+              Free, always. No password. No bank connection.
+            </p>
+            <p class="error" id="signin-error" role="alert"></p>
+          </form>
+          <section
+            id="sent"
+            class="sent card"
+            hidden
+            aria-labelledby="sent-title"
+          >
+            <div class="eyebrow">ONE SMALL STEP</div>
+            <h2 id="sent-title">Check your inbox.</h2>
+            <p>
+              Enter the code sent to <strong id="sent-to"></strong>, or follow
+              the email link.
+            </p>
+            <form id="codeform">
+              <label for="code">Your email code</label>
+              <div class="email-row">
+                <input
+                  id="code"
+                  inputmode="numeric"
+                  autocomplete="one-time-code"
+                  pattern="[0-9]{6,10}"
+                  minlength="6"
+                  maxlength="10"
+                  required
+                  placeholder="Enter code"
+                /><button class="button" id="code-submit">Let’s go ↗</button>
+              </div>
+              <p id="code-error" class="error" role="alert"></p>
+            </form>
+            <div class="button-row">
+              <button class="text-button" id="resend">Resend code</button
+              ><button class="text-button" id="change-email">
+                Change email
+              </button>
+            </div>
+          </section>
+          <button class="text-button preview-link" id="preview">
+            Take a peek first <span aria-hidden="true">→</span>
+          </button>
+          <p class="privacy-note">
+            Your email creates your account.
+            <a href="../privacy/">Your privacy matters.</a>
+          </p>
+        </div>
+        <div class="landing-visual">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <span class="star star-one">✦</span
+          ><span class="star star-two">✧</span>
+          <div class="sample-tag">
+            <span class="live-dot"></span> A LITTLE MORE PEACE OF MIND
+          </div>
+          <img
+            class="landing-ball float"
+            src="snowball.svg"
+            alt="Your friendly snowball, ready to grow"
+            width="300"
+            height="300"
+          />
+          <div class="sample-win">
+            <span class="win-icon">↗</span>
+            <div>
+              Skipped delivery. Made pasta.<strong
+                >+$12 closer to freedom</strong
+              >
+            </div>
+            <span class="tiny">A SMALL WIN</span>
+          </div>
+          <div class="preview-plan">
+            <div class="between">
+              <label for="preview-amount"
+                >What could you put aside each week?</label
+              ><output id="preview-value">$25</output>
+            </div>
+            <input
+              id="preview-amount"
+              type="range"
+              min="5"
+              max="100"
+              value="25"
+              step="5"
+            />
+            <p id="preview-estimate">
+              $25 a week. Your first $1,000 in 40 weeks.
+            </p>
+            <span class="tiny"
+              >A PLAN THAT FITS YOUR LIFE. CHANGE IT ANYTIME.</span
+            >
+          </div>
+        </div>
+        <div class="benefits">
+          <div>
+            <span>01</span><strong>Find your pace.</strong>
+            <p>A personal plan, even if you start with $1.</p>
+          </div>
+          <div>
+            <span>02</span><strong>Watch it add up.</strong>
+            <p>Track real savings. Celebrate every little win.</p>
+          </div>
+          <div>
+            <span>03</span><strong>Build your breathing room.</strong>
+            <p>Less money stress. More “I’ve got this.”</p>
+          </div>
+        </div>
+      </section>
+      <section id="workspace" class="workspace" hidden>
+        <div id="demo-banner" class="notice" hidden>
+          <span>Preview · sample data</span
+          ><button class="text-button" id="demo-signup">
+            Use my own savings ↗
+          </button>
+        </div>
+        <div id="sync-banner" class="notice warning" hidden role="status">
+          <span id="sync-message"></span
+          ><button id="retry-sync" class="text-button">Retry sync</button>
+        </div>
+        <nav class="navigation" aria-label="Tracker">
+          <button data-page="start">Start here</button
+          ><button data-page="home" aria-current="page">My snowball</button
+          ><button data-page="log">History</button
+          ><button data-page="plan">My plan</button
+          ><button data-page="challenges">Challenges</button
+          ><span class="sync-status" id="sync-status" role="status"
+            >Loading…</span
+          >
+        </nav>
+        <section id="page-start" class="page" hidden><div class="st" id="st"></div></section>
+        <section id="page-home" class="page" aria-labelledby="home-title">
+          <div class="oldhome">
+            <div class="oh-stats">
+              <div class="oh-stat"><div class="k">Level</div><div class="v" id="oh-level">1</div><div class="s" id="oh-level-s"></div><div class="oh-xp"><b id="oh-xp"></b></div></div>
+              <div class="oh-stat"><div class="k">Streak</div><div class="v" id="oh-streak">0</div><div class="s" id="oh-streak-s"></div></div>
+              <div class="oh-stat"><div class="k">Badges</div><div class="v" id="oh-bcount">0</div><div class="s" id="oh-bnext"></div></div>
+            </div>
+            <div class="oh-lbl">Saved toward your first $1,000</div>
+            <div class="x-hero" id="x-hero" aria-hidden="true"></div><div class="oh-big"><span id="oh-total">$0</span><small>/ $1,000</small></div>
+            <div class="oh-cells" id="oh-cells"></div>
+            <p class="oh-note" id="oh-note"></p>
+            <button class="button" data-transaction="deposit">Add savings</button>
+            <div class="oh-badges" id="oh-badges"></div>
+            <div id="x-home" class="x-home"></div>
+          </div>
+          <div class="oldhome oh-history">
+            <h2 class="oh-h">History</h2>
+            <div class="card history-card">
+            <div class="section-heading">
+              <div class="filter-buttons" aria-label="Filter transactions">
+                <button data-filter="all" aria-pressed="true">All</button
+                ><button data-filter="deposit" aria-pressed="false">
+                  Deposits</button
+                ><button data-filter="withdrawal" aria-pressed="false">
+                  Withdrawals
+                </button>
+              </div>
+              <button class="text-button" id="export-csv">
+                Download CSV ↓
+              </button>
+            </div>
+            <div id="transaction-list"></div>
+          </div>
+          </div>
+          <div class="page-heading">
+            <div>
+              <h1 id="home-title">Your snowball.</h1>
+              <p id="home-subtitle">
+                Your first $1,000 is a series of small wins. Let’s find your
+                next one.
+              </p>
+            </div>
+          </div>
+          <div class="dashboard-grid">
+            <article class="card snow-card">
+              <div class="snow-top">
+                <div>
+                  <p class="eyebrow muted">SAVED</p>
+                  <div class="balance" id="balance">$0</div>
+                  <p class="muted">saved toward <strong>$1,000</strong></p>
+                </div>
+                <span id="progress-pct" class="pill lime-text">0% there</span>
+              </div>
+              <div class="snow-stage">
+                <div class="snow-orbit"></div>
+                <span class="stage-spark">✦</span>
+                <div id="snowball-size">
+                  <button
+                    id="snowball-button"
+                    aria-label="Give your snowball a little bounce"
+                  >
+                    <img src="snowball.svg" alt="" width="240" height="240" />
+                  </button>
+                </div>
+              </div>
+              <div class="progress-label">
+                <span id="next-milestone">Next stop: $10</span
+                ><span id="remaining">$1,000 to go</span>
+              </div>
+              <div
+                class="progress-track"
+                id="progress"
+                role="progressbar"
+                aria-label="Savings toward $1,000"
+                aria-valuemin="0"
+                aria-valuemax="1000"
+                aria-valuenow="0"
+              >
+                <div id="progress-fill"></div>
+              </div>
+              <div class="button-row">
+                <button class="button" data-transaction="deposit">
+                  ＋ Add savings</button
+                ><button class="button secondary" data-transaction="withdrawal">
+                  ↗ Withdraw
+                </button>
+              </div>
+            </article>
+            <aside class="card plan-card">
+              <div class="between">
+                <h2>Your plan</h2>
+                <button class="text-button" data-page="plan">Edit ↗</button>
+              </div>
+              <div class="plan-summary">
+                <strong id="pace-amount">$25</strong
+                ><span id="pace-cadence">every week</span>
+              </div>
+              <section class="forecast-card" aria-labelledby="forecast-title">
+                <p class="eyebrow">ESTIMATED $1,000</p>
+                <h3 id="forecast-title">August 2027</h3>
+                <p id="forecast-copy"></p>
+              </section>
+              <details class="forecast-options">
+                <summary>Explore a faster plan</summary>
+                <div class="what-if">
+                  <label for="boost"
+                    >Save <strong id="boost-label">$5</strong> more each
+                    <span id="boost-cadence">week</span></label
+                  >
+                  <input
+                    id="boost"
+                    type="range"
+                    min="0"
+                    max="50"
+                    value="5"
+                    step="1"
+                  />
+                  <p id="boost-result"></p>
+                </div>
+                <p class="forecast-disclaimer">
+                  Estimates assume every planned deposit from today. No interest
+                  included.
+                </p>
+              </details>
+              <button class="text-button" id="calendar-button">
+                Add a calendar reminder ↗
+              </button>
+            </aside>
+          </div>
+          <section
+            class="milestone-section"
+            aria-labelledby="milestone-heading"
+          >
+            <div class="section-heading">
+              <h2 id="milestone-heading">Milestones</h2>
+              <span class="muted" id="milestone-count">Your milestones</span>
+            </div>
+            <div class="milestones" id="milestones"></div>
+          </section>
+        </section>
+        <section
+          id="page-log"
+          class="page"
+          hidden
+          aria-labelledby="history-title"
+        >
+          <div class="page-heading">
+            <div>
+              <h1 id="history-title">History</h1>
+              <p>Your deposits and withdrawals.</p>
+            </div>
+            <button class="button" data-transaction="deposit">
+              ＋ Add savings
+            </button>
+          </div>
+          <div class="history-stats card">
+            <div>
+              <span>Total saved now</span><strong id="history-balance"></strong>
+            </div>
+            <div>
+              <span>Deposits logged</span
+              ><strong id="history-deposits"></strong>
+            </div>
+            <div>
+              <span>Withdrawals logged</span
+              ><strong id="history-withdrawals"></strong>
+            </div>
+          </div>
+          
+        </section>
+        <section
+          id="page-plan"
+          class="page"
+          hidden
+          aria-labelledby="plan-title"
+        >
+          <div class="page-heading">
+            <div>
+              <h1 id="plan-title">Your plan</h1>
+              <p>Choose an amount that fits your life.</p>
+            </div>
+          </div>
+          <div class="plan-grid">
+            <form class="card plan-form" id="plan-form">
+              <label for="plan-reason">What are you saving for?</label
+              ><input
+                id="plan-reason"
+                maxlength="80"
+                placeholder="A little breathing room"
+              /><label for="plan-amount">I can put aside</label>
+              <div class="input-pair">
+                <div class="money-input">
+                  <span>$</span
+                  ><input
+                    id="plan-amount"
+                    inputmode="decimal"
+                    required
+                    aria-label="Planned savings amount"
+                  />
+                </div>
+                <select id="plan-cadence" aria-label="Savings frequency">
+                  <option value="weekly">Every week</option>
+                  <option value="fortnightly">Every two weeks</option>
+                  <option value="monthly">Every month</option>
+                </select>
+              </div>
+              <p class="form-hint">
+                Choose what feels comfortable after your essentials. $0 is okay
+                while you find your feet.
+              </p>
+              <label for="plan-start"
+                >Saved before you started this tracker</label
+              >
+              <div class="money-input">
+                <span>$</span
+                ><input id="plan-start" inputmode="decimal" required />
+              </div>
+              <p class="form-hint">
+                Your starting balance, not your total today. Deposits are added
+                separately in History.
+              </p>
+              <p id="plan-error" class="error" role="alert"></p>
+              <button class="button" type="submit">Save my plan ↗</button>
+            </form>
+            <aside class="card plan-aside">
+              <span class="round-icon">✳</span>
+              <h2>Small enough to start.<br />Steady enough to stick.</h2>
+              <p id="plan-preview" aria-live="polite"></p>
+              <ol>
+                <li>
+                  <strong>Pick a separate pot.</strong
+                  ><span
+                    >Somewhere you can see your savings without mixing them with
+                    everyday spending.</span
+                  >
+                </li>
+                <li>
+                  <strong>Pair it with payday.</strong
+                  ><span
+                    >A recurring transfer can make remembering easier. Set it up
+                    through your bank if it suits you.</span
+                  >
+                </li>
+                <li>
+                  <strong>Make it flexible.</strong
+                  ><span
+                    >A tough week doesn’t undo your progress. Reduce your amount
+                    or pause when you need to.</span
+                  >
+                </li>
+              </ol>
+              <p class="form-hint">
+                Existing debt, buffer and long-term planning numbers remain in
+                your data export.
+              </p>
+            </aside>
+          </div>
+        </section>
+        <section
+          id="page-challenges"
+          class="page"
+          hidden
+          aria-labelledby="challenges-title"
+        >
+          <div class="page-heading">
+            <div>
+              <h1 id="challenges-title">Challenges</h1>
+              <p>
+                Pick one that fits today. Only log money you’ve actually put
+                aside.
+              </p>
+            </div>
+            <span class="pill" id="challenge-count">0 tried</span>
+          </div>
+          <div id="challenge-list" class="challenge-grid"></div>
+        </section>
+        <section
+          id="page-account"
+          class="page"
+          hidden
+          aria-labelledby="account-title"
+        >
+          <div class="page-heading">
+            <div>
+              <h1 id="account-title">Your account</h1>
+            </div>
+          </div>
+          <div class="card account-card">
+            <div>
+              <span class="muted">Signed in as</span
+              ><strong id="account-email"></strong>
+            </div>
+            <p id="account-save-state"></p>
+            <p class="muted">
+              Your email code signs you in on any device. You can download all
+              your data, including your original planning fields.
+            </p>
+            <div class="button-row">
+              <button class="button" id="download-data">
+                Download my data ↓</button
+              ><button class="button secondary" id="signout">Sign out</button>
+            </div>
+            <p class="form-hint">
+              This tracker records savings; it never moves your money.
+            </p>
+            <details>
+              <summary>Start over</summary>
+              <p>
+                Clear this tracker’s numbers and history. Download a copy first
+                if you want to keep them.
+              </p>
+              <button class="text-button danger" id="reset-data">
+                Reset my tracker
+              </button>
+            </details>
+          </div>
+        </section>
+      </section>
+      <section id="loading" class="loading card" hidden role="status">
+        <div class="sb-jump" aria-hidden="true"><img src="snowball.svg" alt="" width="120" height="136" /><i></i></div>
+        <h2>Finding your snowball…</h2>
+        <p id="loading-copy">Bringing your savings home.</p>
+        <button class="button" id="retry-load" hidden>Try again</button>
+      </section>
+    </main>
+    <footer>
+      <span>© 2026 Snowball Society</span><span>Boring is the flex.</span
+      ><a href="../privacy/">Privacy</a>
+    </footer>
+    <dialog id="onboarding" aria-labelledby="onboarding-title">
+      <div class="eyebrow">LET’S GET STARTED</div>
+      <h2 id="onboarding-title">Your first savings plan.</h2>
+      <p>You don’t need all the answers. These can change.</p>
+      <form id="setup-form">
+        <label for="setup-reason">I’m saving for</label
+        ><input
+          id="setup-reason"
+          maxlength="80"
+          value="A little breathing room"
+        /><label for="setup-start">I’ve already put aside</label>
+        <div class="money-input">
+          <span>$</span
+          ><input id="setup-start" inputmode="decimal" value="0" required />
+        </div>
+        <label for="setup-amount">From here, I can save</label>
+        <div class="input-pair">
+          <div class="money-input">
+            <span>$</span
+            ><input id="setup-amount" inputmode="decimal" value="25" required />
+          </div>
+          <select id="setup-cadence" aria-label="Savings frequency">
+            <option value="weekly">Every week</option>
+            <option value="fortnightly">Every two weeks</option>
+            <option value="monthly">Every month</option>
+          </select>
+        </div>
+        <p id="setup-estimate" class="form-hint" aria-live="polite"></p>
+        <p class="error" id="setup-error" role="alert"></p>
+        <button class="button full">Make my little plan ↗</button>
+      </form>
+      <button class="text-button" id="setup-skip">
+        I’ll find my pace later
+      </button>
+    </dialog>
+    <dialog id="transaction-dialog" aria-labelledby="transaction-title">
+      <button class="close-button" data-close aria-label="Close transaction">
+        ×
+      </button>
+      <div class="eyebrow">TRANSACTION</div>
+      <h2 id="transaction-title">Add a little to your snowball.</h2>
+      <p id="transaction-description">
+        Already moved money into savings? Give yourself credit.
+      </p>
+      <form id="transaction-form">
+        <div class="segmented">
+          <button type="button" data-type="deposit" aria-pressed="true">
+            ＋ Deposit</button
+          ><button type="button" data-type="withdrawal" aria-pressed="false">
+            ↗ Withdrawal
+          </button>
+        </div>
+        <label for="transaction-amount">Amount</label>
+        <div class="money-input large">
+          <span>$</span
+          ><input
+            id="transaction-amount"
+            inputmode="decimal"
+            placeholder="0.00"
+            required
+            autofocus
+          />
+        </div>
+        <div class="amount-chips">
+          <button type="button" data-amount="5">$5</button
+          ><button type="button" data-amount="10">$10</button
+          ><button type="button" data-amount="25">$25</button
+          ><button type="button" data-amount="50">$50</button>
+        </div>
+        <div class="input-pair">
+          <div>
+            <label for="transaction-date">Date</label
+            ><input id="transaction-date" type="date" required />
+          </div>
+          <div>
+            <label for="transaction-note"
+              >Note <span class="muted">(optional)</span></label
+            ><input
+              id="transaction-note"
+              maxlength="120"
+              placeholder="Made lunch at home"
+            />
+          </div>
+        </div>
+        <p id="legacy-note" class="form-hint" hidden></p>
+        <p class="error" id="transaction-error" role="alert"></p>
+        <button class="button full" id="transaction-submit">
+          Add savings ↗
+        </button>
+      </form>
+      <button id="delete-transaction" class="text-button danger" hidden>
+        Delete this entry
+      </button>
+    </dialog>
+    <dialog id="confirm-dialog" aria-labelledby="confirm-title">
+      <h2 id="confirm-title">Delete this entry?</h2>
+      <p id="confirm-copy"></p>
+      <p id="confirm-error" class="error" role="alert"></p>
+      <div class="button-row">
+        <button class="button" id="confirm-yes">Delete entry</button
+        ><button class="button secondary" data-close>Keep it</button>
+      </div>
+    </dialog>
+    <dialog id="conflict-dialog" aria-labelledby="conflict-title">
+      <h2 id="conflict-title">Two versions of your snowball.</h2>
+      <p>
+        There’s a newer save from another tab or device. Download this device’s
+        copy before choosing which version to keep.
+      </p>
+      <button class="text-button" id="conflict-download">
+        Download this device’s copy ↓
+      </button>
+      <div class="button-row">
+        <button class="button" id="conflict-remote">Use account version</button
+        ><button class="button secondary" id="conflict-local">
+          Keep this device’s version
+        </button>
+      </div>
+    </dialog>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <div id="celebration" aria-hidden="true"></div>
+    <noscript
+      ><p class="notice">
+        Turn on JavaScript to sign in and use your savings tracker.
+      </p></noscript
+    >
+  </body>
+</html>
