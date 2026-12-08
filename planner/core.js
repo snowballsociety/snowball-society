@@ -1,6 +1,6 @@
 /* Pure, cent-based calculations. Legacy records retain every field and row. */
 export const GOAL = 100000;
-export const MILESTONES = [1000, 10000, 25000, 50000, 75000, GOAL];
+export const MILESTONES = [10000, 25000, 50000, GOAL];
 export const CHALLENGES = [
   {
     id: "pantry",

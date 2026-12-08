@@ -17,7 +17,8 @@ import {
   transaction,
   removeTransaction,
   csv,
-} from "./core.js?v=20261207j";
+} from "./core.js?v=20261208a";
+import { renderExtras } from "./extras.js?v=20261208a";
 const $ = (id) => document.getElementById(id),
   $$ = (s) => [...document.querySelectorAll(s)];
 const text = (id, value) => ($(id).textContent = value);
@@ -144,7 +145,7 @@ function save(next, message) {
   if (balance(S) > before) {
     const crossed = MILESTONES.filter((m) => before < m && balance(S) >= m);
     if (crossed.length)
-      celebrate(`${money(crossed.at(-1))} saved. Look at you go!`);
+      celebrate(({10000:"$100 saved. The first snowball is packed.",25000:"$250. A quarter of the way. Keep it rolling.",50000:"$500. Halfway. Most people never get here.",100000:"$1,000. You did it."})[crossed.at(-1)] || `${money(crossed.at(-1))} saved. Look at you go!`);
     else bounce();
   }
   if (demo) {
@@ -366,6 +367,7 @@ function previewAmount() {
 $("preview-amount").oninput = previewAmount;
 function render() {
   renderHome();
+  try { renderExtras(S, save); } catch (e) { console.error("extras", e); }
   renderHistory();
   renderChallenges();
   if (page === "plan") fillPlan();
