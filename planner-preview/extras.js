@@ -1,5 +1,5 @@
 // Snowball Society tracker extras (2026-12-08): every tip and number here comes from our videos.
-import { GOAL, balance, cents, money, today, forecast, plan, advance, validDate } from "./core.js?v=20261208v";
+import { GOAL, balance, cents, money, today, forecast, plan, advance, validDate } from "./core.js?v=20261208w";
 
 // Paste a video's YouTube link here and its tip gets a "Watch" link.
 const VIDEOS = {
@@ -109,9 +109,10 @@ function startPage(S, save) {
     cta = `<button class="button xp-go" id="xp-home">Go to my snowball</button>`;
   }
   el.innerHTML = `<div class="xp" key="${i}">
-    <div class="xp-top">${i > 0 && i < 4 ? `<button class="x-link" id="xp-back">Back</button>` : "<span></span>"}<div class="xp-dots">${dots}</div>${i < 4 ? `<button class="x-link" id="xp-skip">Skip</button>` : "<span></span>"}</div>
-    <div class="sb-jump xp-ball"><img src="snowball.svg" alt=""><i></i></div>
-    <h1 class="xp-q">${q}</h1>${body}<div class="xp-payoff">${pay}</div>${cta}</div>`;
+    <div class="xp-top"><span class="xp-step">${i < 4 ? `Step ${i + 1} of 4` : "All done"}</span><div class="xp-dots">${dots}</div></div>
+    <div class="xp-body"><div class="sb-jump xp-ball"><img src="snowball.svg" alt=""><i></i></div>
+    <h1 class="xp-q">${q}</h1>${body}${pay ? `<div class="xp-payoff">${pay}</div>` : ""}</div>
+    <div class="xp-foot">${i > 0 && i < 4 ? `<button class="button ghost" id="xp-back">Back</button>` : "<span></span>"}<div class="xp-foot-r">${i < 4 ? `<button class="x-link" id="xp-skip">Skip</button>` : ""}${cta}</div></div></div>`;
   const $q = (s) => el.querySelector(s), on = (s, f) => el.querySelectorAll(s).forEach((x) => (x.onclick = () => f(x)));
   const rerender = () => startPage(S, save);
   on("[data-m]", (x) => { stPick.m = +x.dataset.m; rerender(); });
