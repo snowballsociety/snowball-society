@@ -1,5 +1,5 @@
 // Snowball Society tracker extras (2026-12-08): every tip and number here comes from our videos.
-import { GOAL, balance, cents, money, today, forecast, plan, advance } from "./core.js?v=20261208t";
+import { GOAL, balance, cents, money, today, forecast, plan, advance, validDate } from "./core.js?v=20261208u";
 
 // Paste a video's YouTube link here and its tip gets a "Watch" link.
 const VIDEOS = {
@@ -81,9 +81,9 @@ function startPage(S, save) {
   let q = "", body = "", pay = "", cta = "";
   if (i === 0) {
     const opts = [["3 months", 3], ["6 months", 6], ["1 year", 12]];
-    const m = stPick.m ?? 6, d = advance(new Date(), "monthly", m);
+    const m = stPick.m ?? 6, cust = m === 0, d = cust ? D(stPick.date || today(advance(new Date(), "monthly", 9))) : advance(new Date(), "monthly", m);
     q = "When do you want your first $1,000?";
-    body = `<div class="xp-chips">${opts.map(([l, v]) => `<button class="xp-chip${v === m ? " on" : ""}" data-m="${v}">${l}</button>`).join("")}</div>`;
+    body = `<div class="xp-chips">${opts.map(([l, v]) => `<button class="xp-chip${v === m ? " on" : ""}" data-m="${v}">${l}</button>`).join("")}<button class="xp-chip${cust ? " on" : ""}" data-m="0">Custom date</button></div>${cust ? `<input type="date" class="xp-date" id="xp-date" value="${today(d)}" min="${today(advance(new Date(), "weekly", 1))}">` : ""}`;
     pay = remaining ? `<p class="xp-pay"><b>$${wk(d)}</b> a week</p><p class="xp-paysub">gets you there by ${fmtDate(d)}</p>` : `<p class="xp-pay"><b>Done</b></p>`;
     cta = `<button class="button xp-go" id="xp-go">That works</button>`;
   } else if (i === 1) {
@@ -115,6 +115,7 @@ function startPage(S, save) {
   const $q = (s) => el.querySelector(s), on = (s, f) => el.querySelectorAll(s).forEach((x) => (x.onclick = () => f(x)));
   const rerender = () => startPage(S, save);
   on("[data-m]", (x) => { stPick.m = +x.dataset.m; rerender(); });
+  const dt = $q("#xp-date"); if (dt) dt.onchange = () => { if (validDate(dt.value) && D(dt.value) > new Date()) { stPick.date = dt.value; rerender(); } };
   on("[data-v]", (x) => { stPick.v = +x.dataset.v; rerender(); });
   on("[data-leak]", (x) => { const L = { ...leaks }, id = x.dataset.leak; L[id] = { ...(L[id] || {}), on: !L[id]?.on }; save({ ...S, leaks: L }); });
   on("[data-r]", (x) => { nextStep(); save({ ...S, remind: x.dataset.r === "1" }, x.dataset.r === "1" ? "See you Sunday." : ""); });
@@ -123,7 +124,7 @@ function startPage(S, save) {
   if ($q("#xp-home")) $q("#xp-home").onclick = () => window.__go?.("home");
   const go = $q("#xp-go");
   if (go) go.onclick = () => {
-    if (i === 0) { const d = advance(new Date(), "monthly", stPick.m ?? 6); nextStep(); save({ ...S, goal: { date: today(d) }, goalEdit: false, savingsPlan: { ...plan(S), amount: Math.max(1, wk(d)), cadence: "weekly", day: today() } }, ""); }
+    if (i === 0) { const d = (stPick.m ?? 6) === 0 ? D(stPick.date || today(advance(new Date(), "monthly", 9))) : advance(new Date(), "monthly", stPick.m ?? 6); nextStep(); save({ ...S, goal: { date: today(d) }, goalEdit: false, savingsPlan: { ...plan(S), amount: Math.max(1, wk(d)), cadence: "weekly", day: today() } }, ""); }
     else if (i === 1) { const v = stPick.v ?? 0; nextStep(); save(v ? { ...S, log: [...S.log, { m: "Start", date: today(), add: v, note: "Already saved" }] } : { ...S, st0: true }, ""); }
     else if (i === 2) { nextStep(); save({ ...S, stLeakSeen: true }); }
   };

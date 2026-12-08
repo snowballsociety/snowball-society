@@ -2271,3 +2271,4 @@ html,body{background:#121B2B!important}
 button,.button,a.button,[role=button]{box-shadow:none!important;text-shadow:none!important;filter:none!important}
 button:hover,.button:hover,button:focus,.button:focus{box-shadow:none!important}
 button:focus-visible,.button:focus-visible{outline:2px solid #fafafa;outline-offset:2px}
+.xp-date{margin-top:16px;font:inherit;font-size:20px;padding:14px 18px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:transparent;color:#fafafa;color-scheme:dark}
