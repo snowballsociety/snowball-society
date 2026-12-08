@@ -2233,3 +2233,8 @@ dialog .button,dialog .text-button{font-size:18px!important}
 .st-out{font-size:18px;margin:12px 0 0}
 .button.ghost{background:transparent!important;color:#fafafa!important;border:1px solid #3f3f46!important}
 .oldhome .oh-lbl{display:none}
+/* 2026-12-08 same night blue as the homepage */
+:root{--bg:#0E1117;--card:rgba(255,255,255,.045);--line:rgba(255,255,255,.1)}
+html,body{background:linear-gradient(180deg,#070A12 0%,#121B2B 72%,#1B2638 100%) fixed!important}
+.x-hero .ring{stroke:rgba(255,255,255,.22)}
+.st-bar{background:rgba(255,255,255,.1)}
