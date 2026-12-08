@@ -1,5 +1,5 @@
 // Snowball Society tracker extras (2026-12-08): every tip and number here comes from our videos.
-import { GOAL, balance, cents, money, today, forecast, plan, advance, validDate } from "./core.js?v=20261208w";
+import { GOAL, balance, cents, money, today, forecast, plan, advance, validDate } from "./core.js?v=20261208x";
 
 // Paste a video's YouTube link here and its tip gets a "Watch" link.
 const VIDEOS = {

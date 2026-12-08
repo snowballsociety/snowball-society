@@ -2313,3 +2313,18 @@ button:focus-visible,.button:focus-visible{outline:2px solid #fafafa;outline-off
 .xp-foot .x-link{font-size:16px}
 .xp-go,.xp-foot .button{min-width:0!important;min-height:46px!important;font-size:16px!important;padding:0 22px!important;margin:0!important;border-radius:10px!important}
 .xp-two{flex-direction:row;gap:10px}
+/* 2026-12-08 fewer boxes: type + spacing do the hierarchy */
+.xp{background:none!important;border:0!important;border-radius:0!important;padding:8px 0 0!important}
+.xp-payoff{background:none!important;border:0!important;padding:0!important;margin:28px 0 0!important}
+.xp-pay b{font-size:48px}
+.xp-foot{border-top:0!important;padding-top:0!important;margin-top:36px!important}
+.xp-chip{background:transparent!important;border-color:rgba(255,255,255,.14)!important}
+.xp-chip.on{background:#fafafa!important}
+.xp-tile{background:transparent!important}
+.demo-banner,#demo-banner{background:none!important;border:0!important;padding:0!important;margin-top:20px!important}
+.x-tipbox,.x-meta,.x-d,.x-sec{border:0!important}
+.x-d summary{padding:14px 0}
+.x-amt input,.x-row input[type=date]{background:transparent}
+.oh-cells div:not(.full):not(.now){border:0!important;background:rgba(255,255,255,.07)!important}
+.oh-cells .now{border:0!important}
+@media (min-width:900px){.site-header{border-right:0!important;background:#0F1726}}
