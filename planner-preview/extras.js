@@ -1,5 +1,5 @@
 // Snowball Society tracker extras (2026-12-08): every tip and number here comes from our videos.
-import { GOAL, balance, cents, money, today, forecast, plan, advance, validDate } from "./core.js?v=20261208u";
+import { GOAL, balance, cents, money, today, forecast, plan, advance, validDate } from "./core.js?v=20261208v";
 
 // Paste a video's YouTube link here and its tip gets a "Watch" link.
 const VIDEOS = {
@@ -72,21 +72,21 @@ function startPage(S, save) {
   const el = document.getElementById("st");
   if (!el) return;
   const b = balance(S), remaining = Math.max(0, GOAL - b), leaks = S.leaks || {};
-  const done = [!!S.goal, b > 0 || S.log.length > 0 || !!S.st0, Object.values(leaks).some((l) => l.on) || !!S.stLeakSeen, S.remind !== undefined];
+  const done = [b > 0 || S.log.length > 0 || !!S.st0, !!S.goal, Object.values(leaks).some((l) => l.on) || !!S.stLeakSeen, S.remind !== undefined];
   window.__needsStart = done.filter(Boolean).length < 2;
   if (stIdx === null) stIdx = done.indexOf(false) === -1 ? 4 : done.indexOf(false);
-  const i = stIdx, dots = [0, 1, 2, 3].map((k) => `<i class="${k < i ? "on" : k === i ? "cur" : ""}"></i>`).join("");
+  const i = stIdx, k = [1, 0, 2, 3, 4][i], dots = [0, 1, 2, 3].map((k) => `<i class="${k < i ? "on" : k === i ? "cur" : ""}"></i>`).join("");
   const wk = (d) => Math.ceil(remaining / weeksBetween(new Date(), d) / 100);
   const nextStep = () => { stIdx = Math.min(4, stIdx + 1); };
   let q = "", body = "", pay = "", cta = "";
-  if (i === 0) {
+  if (k === 0) {
     const opts = [["3 months", 3], ["6 months", 6], ["1 year", 12]];
     const m = stPick.m ?? 6, cust = m === 0, d = cust ? D(stPick.date || today(advance(new Date(), "monthly", 9))) : advance(new Date(), "monthly", m);
     q = "When do you want your first $1,000?";
     body = `<div class="xp-chips">${opts.map(([l, v]) => `<button class="xp-chip${v === m ? " on" : ""}" data-m="${v}">${l}</button>`).join("")}<button class="xp-chip${cust ? " on" : ""}" data-m="0">Custom date</button></div>${cust ? `<input type="date" class="xp-date" id="xp-date" value="${today(d)}" min="${today(advance(new Date(), "weekly", 1))}">` : ""}`;
     pay = remaining ? `<p class="xp-pay"><b>$${wk(d)}</b> a week</p><p class="xp-paysub">gets you there by ${fmtDate(d)}</p>` : `<p class="xp-pay"><b>Done</b></p>`;
     cta = `<button class="button xp-go" id="xp-go">That works</button>`;
-  } else if (i === 1) {
+  } else if (k === 1) {
     const opts = [0, 50, 100, 250, 500], v = stPick.v ?? 0;
     q = "How much have you already put aside?";
     body = `<div class="xp-chips">${opts.map((o) => `<button class="xp-chip${o === v ? " on" : ""}" data-v="${o}">$${o}</button>`).join("")}</div>`;
@@ -124,8 +124,8 @@ function startPage(S, save) {
   if ($q("#xp-home")) $q("#xp-home").onclick = () => window.__go?.("home");
   const go = $q("#xp-go");
   if (go) go.onclick = () => {
-    if (i === 0) { const d = (stPick.m ?? 6) === 0 ? D(stPick.date || today(advance(new Date(), "monthly", 9))) : advance(new Date(), "monthly", stPick.m ?? 6); nextStep(); save({ ...S, goal: { date: today(d) }, goalEdit: false, savingsPlan: { ...plan(S), amount: Math.max(1, wk(d)), cadence: "weekly", day: today() } }, ""); }
-    else if (i === 1) { const v = stPick.v ?? 0; nextStep(); save(v ? { ...S, log: [...S.log, { m: "Start", date: today(), add: v, note: "Already saved" }] } : { ...S, st0: true }, ""); }
+    if (k === 0) { const d = (stPick.m ?? 6) === 0 ? D(stPick.date || today(advance(new Date(), "monthly", 9))) : advance(new Date(), "monthly", stPick.m ?? 6); nextStep(); save({ ...S, goal: { date: today(d) }, goalEdit: false, savingsPlan: { ...plan(S), amount: Math.max(1, wk(d)), cadence: "weekly", day: today() } }, ""); }
+    else if (k === 1) { const v = stPick.v ?? 0; nextStep(); save(v ? { ...S, log: [...S.log, { m: "Start", date: today(), add: v, note: "Already saved" }] } : { ...S, st0: true }, ""); }
     else if (i === 2) { nextStep(); save({ ...S, stLeakSeen: true }); }
   };
 }
